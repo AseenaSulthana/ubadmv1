@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Dashboard - Unbound3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            /* Light Mode Variables */
+            --bg-primary: #f9fafb;
+            --bg-secondary: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #4b5563;
+            --border-primary: #e5e7eb;
+            --accent-primary: #3b82f6;
+            --accent-secondary: #1d4ed8;
+            --card-bg: #ffffff;
+            --card-border: #e5e7eb;
+            --gradient-start: #f3f4f6;
+            --gradient-end: #e5e7eb;
+            --sidebar-bg: #ffffff;
+            --sidebar-border: #e5e7eb;
+            --alert-error-bg: rgba(239, 68, 68, 0.1);
+            --alert-error-border: rgba(239, 68, 68, 0.3);
+            --alert-error-text: #fca5a5;
+            --alert-success-bg: rgba(34, 197, 94, 0.1);
+            --alert-success-border: rgba(34, 197, 94, 0.3);
+            --alert-success-text: #86efac;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Mode Variables (based on Tech Admin theme) */
+            --bg-primary: #000000;
+            --bg-secondary: #111827;
+            --text-primary: #e5e7eb;
+            --text-secondary: #9ca3af;
+            --border-primary: #1f2937;
+            --accent-primary: #3b82f6;
+            --accent-secondary: #1d4ed8;
+            --card-bg: rgba(17, 24, 39, 0.8);
+            --card-border: rgba(59, 130, 246, 0.2);
+            --gradient-start: #1e293b;
+            --gradient-end: #0f172a;
+            --sidebar-bg: #000000;
+            --sidebar-border: #1f2937;
+            --alert-error-bg: rgba(239, 68, 68, 0.2);
+            --alert-error-border: rgba(239, 68, 68, 0.4);
+            --alert-error-text: #f87171;
+            --alert-success-bg: rgba(34, 197, 94, 0.2);
+            --alert-success-border: rgba(34, 197, 94, 0.4);
+            --alert-success-text: #4ade80;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .brand-3d {
+            color: var(--accent-primary);
+        }
+
+        .sidebar {
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--sidebar-border);
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+        }
+
+        .smooth-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .professional-btn {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            border: 1px solid var(--accent-primary);
+            border-left: 4px solid var(--accent-primary);
+            color: var(--text-primary);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .professional-btn:hover {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+            color: white;
+        }
+
+        .nav-item {
+            background: transparent;
+            border: 1px solid transparent;
+            border-left: 4px solid transparent;
+            color: var(--text-secondary);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            margin: 4px 0;
+        }
+
+        .nav-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: rgba(59, 130, 246, 0.3);
+            border-left-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            border-color: var(--accent-primary);
+            border-left-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .alert-error {
+            background: var(--alert-error-bg);
+            border: 1px solid var(--alert-error-border);
+            color: var(--alert-error-text);
+        }
+
+        .alert-success {
+            background: var(--alert-success-bg);
+            border: 1px solid var(--alert-success-border);
+            color: var(--alert-success-text);
+        }
+
+        .tab-container {
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--border-primary);
+            padding: 8px 16px;
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab:hover {
+            color: var(--text-primary);
+        }
+
+        .tab.active {
+            color: var(--accent-primary);
+            border-bottom-color: var(--accent-primary);
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 4px;
+        }
+
+        .quote-tab {
+            display: none;
+        }
+
+        .quote-tab.active {
+            display: block;
+        }
+
+        .sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+        }
+
+        .main-content {
+            transition: margin-left 0.3s ease-in-out;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ef4444;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 10px;
+            min-width: 16px;
+            text-align: center;
+        }
+
+        .message-card {
+            transition: all 0.3s ease;
+        }
+
+        .message-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-new { background-color: rgba(59, 130, 246, 0.1); color: var(--accent-primary); }
+        .status-replied { background-color: rgba(34, 197, 94, 0.1); color: #16a34a; }
+        .status-resolved { background-color: rgba(234, 179, 8, 0.1); color: #ca8a04; }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <div class="fixed top-4 right-4 z-50">
+        <button id="themeToggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar fixed inset-y-0 left-0 z-50 w-64 text-white transform transition-transform duration-300 ease-in-out">
+        <div class="flex items-center justify-between p-6 border-b border-gray-700 dark:border-gray-700">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-cube text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold brand-3d">Unbound3D</h1>
+                    <p class="text-gray-400 text-sm">Support Dashboard</p>
+                </div>
+            </div>
+            <button id="closeSidebar" class="lg:hidden text-gray-400 hover:text-white">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+
+        <nav class="mt-8">
+            <div class="px-6 mb-4">
+                <div class="flex items-center space-x-3 p-3 bg-blue-700 dark:bg-blue-900 rounded-lg">
+                    <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-headset text-white"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium" id="adminName">{{ admin_data.name }}</p>
+                        <p class="text-gray-400 text-sm" id="adminType">Support Admin</p>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="space-y-2 px-6">
+                <li>
+                    <a href="#dashboard" class="nav-link nav-item active">
+                        <i class="fas fa-tachometer-alt w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#quotes" class="nav-link nav-item">
+                        <i class="fas fa-file-invoice w-5"></i>
+                        <span>Quote Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#orders" class="nav-link nav-item">
+                        <i class="fas fa-shopping-cart w-5"></i>
+                        <span>Orders</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#messages" class="nav-link nav-item">
+                        <i class="fas fa-envelope w-5"></i>
+                        <span>Contact Messages</span>
+                        <span id="messageCount" class="notification-badge hidden">0</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#users" class="nav-link nav-item">
+                        <i class="fas fa-users w-5"></i>
+                        <span>User Support</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#projects" class="nav-link nav-item">
+                        <i class="fas fa-project-diagram w-5"></i>
+                        <span>Project Issues</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#reports" class="nav-link nav-item">
+                        <i class="fas fa-chart-bar w-5"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="absolute bottom-0 left-0 right-0 p-6">
+            <button onclick="logout()" class="w-full professional-btn bg-red-600 border-red-500">
+                <i class="fas fa-sign-out-alt w-5"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content ml-0 lg:ml-64 min-h-screen">
+        <!-- Header -->
+        <header class="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+            <div class="flex items-center justify-between px-6 py-4">
+                <div class="flex items-center space-x-4">
+                    <button id="openSidebar" class="lg:hidden text-gray-600 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Support Dashboard</h2>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <button class="text-gray-600 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white">
+                            <i class="fas fa-bell text-xl"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-headset text-white"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900 dark:text-white" id="adminNameHeader">{{ admin_data.name }}</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Support Admin</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="p-8">
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Support Dashboard</h2>
+                    <p class="text-gray-400 dark:text-gray-400">Manage technical queries and support requests</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="card p-6 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 dark:text-gray-400 text-sm">New Messages</p>
+                                <p class="text-2xl font-bold text-blue-600" id="newMessagesCount">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-envelope text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 dark:text-gray-400 text-sm">Active Users</p>
+                                <p class="text-2xl font-bold text-green-600" id="activeUsersCount">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 dark:text-gray-400 text-sm">Pending Quotes</p>
+                                <p class="text-2xl font-bold text-yellow-600" id="pendingQuotesCount">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-yellow-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-file-invoice text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 dark:text-gray-400 text-sm">Active Orders</p>
+                                <p class="text-2xl font-bold text-purple-600" id="activeOrdersCount">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shopping-cart text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Debug Information (hidden by default) -->
+                <div id="debugInfo" class="mt-4 p-4 bg-gray-100 dark:bg-gray-800 rounded-lg text-xs text-gray-600 dark:text-gray-400">
+                    <!-- Debug information will be displayed here -->
+                </div>
+
+                <!-- Test Database Connection -->
+                <div class="mt-4">
+                    <button onclick="testDatabase()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Test Database Connection
+                    </button>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="card p-6 rounded-lg">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Recent Quotes</h3>
+                        <div id="recentQuotes" class="space-y-3">
+                            <!-- Recent quotes will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="card p-6 rounded-lg">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Active Jobs</h3>
+                        <div id="activeJobs" class="space-y-3">
+                            <!-- Active jobs will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quote Management Section -->
+            <div id="quotes" class="section hidden">
+                <div class="card rounded-lg">
+                    <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Quote Management</h3>
+                            <div class="flex space-x-2">
+                                <select id="quoteFilter" class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                                    <option value="all">All Quotes</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="rejected">Rejected</option>
+                                </select>
+                                <button onclick="refreshQuotes()" class="professional-btn">
+                                    <i class="fas fa-refresh mr-2"></i>Refresh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div id="quotesList" class="space-y-4">
+                            <!-- Quotes will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders" class="section hidden">
+                <div class="card rounded-lg">
+                    <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Orders</h3>
+                            <div class="flex space-x-2">
+                                <select id="orderFilter" class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                                    <option value="all">All Orders</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                                <button onclick="refreshOrders()" class="professional-btn">
+                                    <i class="fas fa-refresh mr-2"></i>Refresh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div id="ordersList" class="space-y-4">
+                            <!-- Orders will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Messages Section -->
+            <div id="messages" class="section hidden">
+                <div class="card rounded-lg">
+                    <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Contact Messages</h3>
+                            <div class="flex space-x-2">
+                                <select id="messageFilter" class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+                                    <option value="all">All Messages</option>
+                                    <option value="new">New</option>
+                                    <option value="replied">Replied</option>
+                                    <option value="resolved">Resolved</option>
+                                </select>
+                                <button onclick="refreshMessages()" class="professional-btn">
+                                    <i class="fas fa-refresh mr-2"></i>Refresh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div id="messagesList" class="space-y-4">
+                            <!-- Messages will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Support Section -->
+            <div id="users" class="section hidden">
+                <div class="card rounded-lg">
+                    <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">User Support</h3>
+                    </div>
+                    <div class="p-6">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                                <thead class="bg-gray-50 dark:bg-gray-800">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">User</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Email</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Projects</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody" class="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-700">
+                                    <!-- Users will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Issues Section -->
+            <div id="projects" class="section hidden">
+                <div class="card rounded-lg">
+                    <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Project Issues</h3>
+                    </div>
+                    <div class="p-6">
+                        <div id="projectsList" class="space-y-4">
+                            <!-- Projects will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports" class="section hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="card rounded-lg">
+                        <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Support Metrics</h3>
+                        </div>
+                        <div class="p-6">
+                            <canvas id="metricsChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card rounded-lg">
+                        <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Response Times</h3>
+                        </div>
+                        <div class="p-6">
+                            <canvas id="responseChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Reply Modal -->
+    <div id="replyModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="card rounded-lg shadow-xl max-w-md w-full">
+                <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Reply to Message</h3>
+                </div>
+                <div class="p-6">
+                    <div id="originalMessage" class="mb-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                        <!-- Original message will be displayed here -->
+                    </div>
+                    <textarea id="replyText" rows="6" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white" placeholder="Type your reply..."></textarea>
+                </div>
+                <div class="p-6 border-t border-gray-200 dark:border-gray-700 flex space-x-3">
+                    <button onclick="closeReplyModal()" class="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600">
+                        Cancel
+                    </button>
+                    <button onclick="sendReply()" class="flex-1 professional-btn">
+                        Send Reply
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Details Modal -->
+    <div id="messageDetailsModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="card rounded-lg shadow-xl max-w-2xl w-full max-h-screen overflow-y-auto">
+                <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Message Details</h3>
+                </div>
+                <div class="p-6">
+                    <div id="messageDetails" class="space-y-4">
+                        <!-- Message details will be displayed here -->
+                    </div>
+                </div>
+                <div class="p-6 border-t border-gray-200 dark:border-gray-700 flex space-x-3">
+                    <button onclick="closeMessageDetailsModal()" class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700">
+                        Close
+                    </button>
+                    <button onclick="markMessageResolved()" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                        Mark as Resolved
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Details Modal -->
+    <div id="userDetailsModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="card rounded-lg shadow-xl max-w-4xl w-full max-h-screen overflow-y-auto">
+                <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">User Details</h3>
+                </div>
+                <div class="p-6">
+                    <div id="userDetails" class="space-y-4">
+                        <!-- User details will be displayed here -->
+                    </div>
+                </div>
+                <div class="p-6 border-t border-gray-200 dark:border-gray-700 flex space-x-3">
+                    <button onclick="closeUserDetailsModal()" class="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentAdmin = null;
+        let currentMessageId = null;
+        let metricsChart = null;
+        let responseChart = null;
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        function setTheme(theme) {
+            htmlElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeToggle.innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            updateCharts();
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme') || 'light';
+            setTheme(currentTheme === 'light' ? 'dark' : 'light');
+        });
+
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Support dashboard initializing...');
+            checkAuth();
+            
+            // Sidebar toggle
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            const openSidebarBtn = document.getElementById('openSidebar');
+            const closeSidebarBtn = document.getElementById('closeSidebar');
+
+            openSidebarBtn.addEventListener('click', () => {
+                sidebar.classList.remove('collapsed');
+            });
+
+            closeSidebarBtn.addEventListener('click', () => {
+                sidebar.classList.add('collapsed');
+            });
+
+            // Navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = link.getAttribute('href').substring(1);
+                    
+                    console.log('Navigating to section:', target);
+                    
+                    sections.forEach(section => {
+                        section.classList.add('hidden');
+                    });
+                    
+                    document.getElementById(target).classList.remove('hidden');
+                    
+                    navLinks.forEach(navLink => {
+                        navLink.classList.remove('active');
+                    });
+                    link.classList.add('active');
+                    
+                    if (target === 'dashboard') {
+                        loadDashboardData();
+                    } else if (target === 'quotes') {
+                        loadQuotes();
+                    } else if (target === 'orders') {
+                        loadOrders();
+                    } else if (target === 'messages') {
+                        loadMessages();
+                    } else if (target === 'users') {
+                        loadUsers();
+                    } else if (target === 'projects') {
+                        loadProjects();
+                    } else if (target === 'reports') {
+                        initializeCharts();
+                    }
+                });
+            });
+
+            setTimeout(() => loadDashboardData(), 100);
+            setTimeout(() => loadQuotes(), 200);
+            setTimeout(() => loadOrders(), 300);
+            setTimeout(() => loadMessages(), 400);
+            setTimeout(() => loadUsers(), 500);
+            setTimeout(() => loadProjects(), 600);
+            setTimeout(() => initializeCharts(), 700);
+            
+            console.log('Support dashboard initialization complete');
+        });
+
+        function checkAuth() {
+            fetch('/admin/check-auth')
+                .then(response => response.json())
+                .then(result => {
+                    if (result.success) {
+                        currentAdmin = result.admin;
+                        if (currentAdmin.admin_type !== 'support') {
+                            window.location.href = '/admin/dashboard';
+                            return;
+                        }
+                        document.getElementById('adminName').textContent = result.admin.name;
+                        document.getElementById('adminType').textContent = result.admin.admin_type;
+                        document.getElementById('adminNameHeader').textContent = result.admin.name;
+                        loadDashboardData();
+                    } else {
+                        window.location.href = '/admin/signin';
+                    }
+                })
+                .catch(error => {
+                    console.error('Auth check failed:', error);
+                    window.location.href = '/admin/signin';
+                });
+        }
+
+        function loadDashboardData() {
+            loadStats();
+            loadRecentQuotes();
+            loadActiveJobs();
+        }
+
+        function loadStats() {
+            console.log('Loading support stats...');
+            fetch('/admin/api/support-stats')
+                .then(response => {
+                    console.log('Support stats response:', response);
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Support stats data:', data);
+                    if (data.success) {
+                        document.getElementById('newMessagesCount').textContent = data.stats.new_messages || 0;
+                        document.getElementById('activeUsersCount').textContent = data.stats.active_users || 0;
+                        document.getElementById('pendingQuotesCount').textContent = data.stats.pending_quotes || 0;
+                        document.getElementById('activeOrdersCount').textContent = data.stats.active_orders || 0;
+                        
+                        // Display debug info if available
+                        if (data.debug) {
+                            console.log('Debug info:', data.debug);
+                            // You can display debug info in a hidden div for troubleshooting
+                            const debugDiv = document.getElementById('debugInfo');
+                            if (debugDiv) {
+                                debugDiv.innerHTML = `
+                                    <div class="text-xs text-gray-500">
+                                        Debug: Tables exist - Contact: ${data.debug.contact_messages_exists}, 
+                                        Projects: ${data.debug.projects_exists}, 
+                                        Orders: ${data.debug.orders_exists}
+                                    </div>
+                                `;
+                            }
+                        }
+                    } else {
+                        console.error('Support stats failed:', data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading stats:', error);
+                    // Show fallback values
+                    document.getElementById('newMessagesCount').textContent = '0';
+                    document.getElementById('activeUsersCount').textContent = '0';
+                    document.getElementById('pendingQuotesCount').textContent = '0';
+                    document.getElementById('activeOrdersCount').textContent = '0';
+                });
+        }
+
+        function loadRecentQuotes() {
+            console.log('Loading recent quotes...');
+            fetch('/admin/api/quoted-projects?limit=5')
+                .then(response => {
+                    console.log('Recent quotes response:', response);
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Recent quotes data:', data);
+                    const container = document.getElementById('recentQuotes');
+                    if (data.length === 0) {
+                        container.innerHTML = '<p class="text-gray-400 dark:text-gray-400">No recent quotes</p>';
+                        return;
+                    }
+                    container.innerHTML = data.map(quote => `
+                        <div class="border-b border-gray-700 dark:border-gray-700 py-3">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="font-medium text-gray-900 dark:text-white">${quote.project_name}</p>
+                                    <p class="text-sm text-gray-400 dark:text-gray-400">${quote.user_name}</p>
+                                </div>
+                                <span class="text-green-400 font-medium">₹${quote.total_price}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                })
+                .catch(error => {
+                    console.error('Error loading recent quotes:', error);
+                    const container = document.getElementById('recentQuotes');
+                    container.innerHTML = '<p class="text-gray-400 dark:text-gray-400">Error loading quotes</p>';
+                });
+        }
+
+        function loadActiveJobs() {
+            console.log('Loading active jobs...');
+            fetch('/admin/api/active-orders?limit=5')
+                .then(response => {
+                    console.log('Active jobs response:', response);
+                    return response.json();
+                })
+                .then(orders => {
+                    console.log('Active jobs data:', orders);
+                    const container = document.getElementById('activeJobs');
+                    if (orders.length === 0) {
+                        container.innerHTML = '<p class="text-gray-400 dark:text-gray-400">No active jobs</p>';
+                        return;
+                    }
+                    container.innerHTML = orders.map(order => `
+                        <div class="border-b border-gray-700 dark:border-gray-700 py-3">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="font-medium text-gray-900 dark:text-white">${order.project_name || 'N/A'}</p>
+                                    <p class="text-sm text-gray-400 dark:text-gray-400">${order.user_name}</p>
+                                </div>
+                                <span class="bg-blue-600 px-2 py-1 rounded text-xs text-white">${order.order_status}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                })
+                .catch(error => {
+                    console.error('Error loading active jobs:', error);
+                    const container = document.getElementById('activeJobs');
+                    container.innerHTML = '<p class="text-gray-400 dark:text-gray-400">Error loading jobs</p>';
+                });
+        }
+
+        function testDatabase() {
+            console.log('Testing database connection...');
+            fetch('/admin/api/test-db')
+                .then(response => {
+                    console.log('Test DB response:', response);
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Test DB data:', data);
+                    if (data.success) {
+                        alert(`Database connection successful!\nUsers: ${data.stats.users}\nMessages: ${data.stats.messages}\nProjects: ${data.stats.projects}`);
+                    } else {
+                        alert(`Database test failed: ${data.error}`);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error testing database:', error);
+                    alert('Error testing database connection');
+                });
+        }
+
+        function loadQuotes() {
+            fetch('/admin/api/quoted-projects')
+                .then(response => response.json())
+                .then(data => {
+                    displayQuotes(data);
+                })
+                .catch(error => {
+                    console.error('Error loading quotes:', error);
+                    displayQuotes([]);
+                });
+        }
+
+        function displayQuotes(quotes) {
+            const container = document.getElementById('quotesList');
+            if (quotes.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 dark:text-gray-400">No quotes found</p>';
+                return;
+            }
+            container.innerHTML = quotes.map(quote => `
+                <div class="card p-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <h4 class="font-medium text-gray-900 dark:text-white">${quote.project_name}</h4>
+                                <span class="status-badge status-${quote.status || 'pending'}">${quote.status || 'Pending'}</span>
+                            </div>
+                            <p class="text-sm text-gray-400 dark:text-gray-400 mb-2">By: ${quote.user_name}</p>
+                            <p class="text-gray-700 dark:text-gray-200">₹${quote.total_price}</p>
+                            <p class="text-xs text-gray-400 dark:text-gray-400 mt-2">Created: ${quote.created_at}</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewQuoteDetails('${quote.quote_id}')" class="px-3 py-1 professional-btn">
+                                View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadOrders() {
+            fetch('/admin/api/active-orders')
+                .then(response => response.json())
+                .then(orders => {
+                    displayOrders(orders);
+                })
+                .catch(error => {
+                    console.error('Error loading orders:', error);
+                    displayOrders([]);
+                });
+        }
+
+        function displayOrders(orders) {
+            const container = document.getElementById('ordersList');
+            if (orders.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 dark:text-gray-400">No orders found</p>';
+                return;
+            }
+            container.innerHTML = orders.map(order => `
+                <div class="card p-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <h4 class="font-medium text-gray-900 dark:text-white">${order.order_number}</h4>
+                                <span class="status-badge status-${order.order_status || 'pending'}">${order.order_status || 'Pending'}</span>
+                            </div>
+                            <p class="text-sm text-gray-400 dark:text-gray-400 mb-2">Project: ${order.project_name || 'N/A'}</p>
+                            <p class="text-sm text-gray-400 dark:text-gray-400 mb-2">By: ${order.user_name}</p>
+                            <p class="text-gray-700 dark:text-gray-200">₹${order.total_amount}</p>
+                            <p class="text-xs text-gray-400 dark:text-gray-400 mt-2">Created: ${order.created_at}</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewOrderDetails('${order.order_number}')" class="px-3 py-1 professional-btn">
+                                View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadMessages() {
+            fetch('/admin/api/contact-messages')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        displayMessages(data.messages);
+                        updateMessageCount(data.messages.filter(m => m.status === 'new').length);
+                    } else {
+                        displayMessages([]);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading messages:', error);
+                    displayMessages([]);
+                });
+        }
+
+        function displayMessages(messages) {
+            const container = document.getElementById('messagesList');
+            if (messages.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 dark:text-gray-400">No messages found</p>';
+                return;
+            }
+            container.innerHTML = messages.map(message => `
+                <div class="message-card card p-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <h4 class="font-medium text-gray-900 dark:text-white">${message.first_name} ${message.last_name}</h4>
+                                    <span class="status-badge status-${message.status || 'new'}">${message.status || 'New'}</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-400 dark:text-gray-400 mb-2">${message.email}</p>
+                            <p class="text-gray-700 dark:text-gray-200">${message.message}</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <p class="text-xs text-gray-400 dark:text-gray-400">${message.created_at}</p>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="viewMessageDetails('${message.id}')" class="px-3 py-1 bg-gray-600 text-white text-sm rounded hover:bg-gray-700">
+                                        <i class="fas fa-eye mr-1"></i>View
+                                    </button>
+                                    ${message.status === 'new' ? `
+                                        <button onclick="openReplyModal('${message.id}', '${message.first_name} ${message.last_name}', '${message.message}')" class="px-3 py-1 professional-btn">
+                                            <i class="fas fa-reply mr-1"></i>Reply
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateMessageCount(count) {
+            const badge = document.getElementById('messageCount');
+            if (count > 0) {
+                badge.textContent = count;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function openReplyModal(messageId, senderName, originalMessage) {
+            currentMessageId = messageId;
+            document.getElementById('originalMessage').innerHTML = `
+                <p class="font-medium text-gray-900 dark:text-white">From: ${senderName}</p>
+                <p class="text-gray-700 dark:text-gray-200 mt-2">${originalMessage}</p>
+            `;
+            document.getElementById('replyModal').classList.remove('hidden');
+        }
+
+        function closeReplyModal() {
+            document.getElementById('replyModal').classList.add('hidden');
+            document.getElementById('replyText').value = '';
+            currentMessageId = null;
+        }
+
+        async function sendReply() {
+            const replyText = document.getElementById('replyText').value.trim();
+            if (!replyText) {
+                alert('Please enter a reply message');
+                return;
+            }
+
+            try {
+                const response = await fetch('/admin/api/reply-message', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message_id: currentMessageId,
+                        reply_text: replyText,
+                        admin_name: currentAdmin.name,
+                        admin_type: currentAdmin.admin_type
+                    })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    closeReplyModal();
+                    loadMessages();
+                    alert('Reply sent successfully');
+                } else {
+                    alert('Failed to send reply: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Error sending reply:', error);
+                alert('Error sending reply');
+            }
+        }
+
+        function loadUsers() {
+            fetch('/admin/api/users')
+                .then(response => response.json())
+                .then(users => {
+                    displayUsers(users);
+                })
+                .catch(error => {
+                    console.error('Error loading users:', error);
+                    displayUsers([]);
+                });
+        }
+
+        function displayUsers(users) {
+            const tbody = document.getElementById('usersTableBody');
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="px-6 py-8 text-center text-gray-400 dark:text-gray-400">No users found</td></tr>';
+                return;
+            }
+            tbody.innerHTML = users.map(user => `
+                <tr class="border-b border-gray-200 dark:border-gray-700">
+                    <td class="px-6 py-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-white text-sm"></i>
+                            </div>
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-gray-900 dark:text-white">${user.name}</div>
+                                <div class="text-sm text-gray-400 dark:text-gray-400">${user.designation || 'User'}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-white">${user.email}</td>
+                    <td class="px-6 py-4">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${user.is_verified ? 'bg-green-600 text-white' : 'bg-yellow-600 text-white'}">
+                            ${user.is_verified ? 'Verified' : 'Pending'}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-gray-900 dark:text-white">${user.project_count || 0}</td>
+                    <td class="px-6 py-4 text-sm font-medium">
+                        <button onclick="viewUserDetails('${user.user_id}')" class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-200">View</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadProjects() {
+            fetch('/admin/api/projects')
+                .then(response => response.json())
+                .then(projects => {
+                    displayProjects(projects);
+                })
+                .catch(error => {
+                    console.error('Error loading projects:', error);
+                    displayProjects([]);
+                });
+        }
+
+        function displayProjects(projects) {
+            const container = document.getElementById('projectsList');
+            if (projects.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 dark:text-gray-400">No projects found</p>';
+                return;
+            }
+            container.innerHTML = projects.map(project => `
+                <div class="message-card card p-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <h4 class="font-medium text-gray-900 dark:text-white">${project.project_name}</h4>
+                                <span class="status-badge status-${project.status}">${project.status}</span>
+                            </div>
+                            <p class="text-sm text-gray-400 dark:text-gray-400 mb-2">By: ${project.user_name}</p>
+                            <p class="text-gray-700 dark:text-gray-200">${project.description || 'No description provided'}</p>
+                            <p class="text-xs text-gray-400 dark:text-gray-400 mt-2">Created: ${project.created_at}</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="viewProjectDetails('${project.project_id}')" class="px-3 py-1 professional-btn">
+                                View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function initializeCharts() {
+            const isDarkMode = document.documentElement.getAttribute('data-theme') === 'dark';
+            const chartTextColor = isDarkMode ? '#e5e7eb' : '#1f2937';
+            const chartGridColor = isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+
+            if (metricsChart) metricsChart.destroy();
+            const metricsCtx = document.getElementById('metricsChart').getContext('2d');
+            metricsChart = new Chart(metricsCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Resolved', 'Pending', 'New'],
+                    datasets: [{
+                        data: [65, 20, 15],
+                        backgroundColor: ['#22c55e', '#facc15', '#3b82f6']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: chartTextColor }
+                        }
+                    }
+                }
+            });
+
+            if (responseChart) responseChart.destroy();
+            const responseCtx = document.getElementById('responseChart').getContext('2d');
+            responseChart = new Chart(responseCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['< 1h', '1-4h', '4-8h', '8-24h', '> 24h'],
+                    datasets: [{
+                        label: 'Response Time',
+                        data: [45, 30, 15, 8, 2],
+                        backgroundColor: 'rgba(59, 130, 246, 0.8)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: chartGridColor },
+                            ticks: { color: chartTextColor }
+                        },
+                        x: {
+                            grid: { color: chartGridColor },
+                            ticks: { color: chartTextColor }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateCharts() {
+            initializeCharts();
+        }
+
+        function refreshQuotes() {
+            loadQuotes();
+        }
+
+        function refreshOrders() {
+            loadOrders();
+        }
+
+        function refreshMessages() {
+            loadMessages();
+        }
+
+        async function viewQuoteDetails(quoteId) {
+            try {
+                const response = await fetch(`/admin/api/quote-details?quote_id=${quoteId}`);
+                const quoteData = await response.json();
+                // Implement quote details display if needed
+                console.log('Quote details:', quoteData);
+                alert('Quote details: ' + JSON.stringify(quoteData));
+            } catch (error) {
+                console.error('Error loading quote details:', error);
+                alert('Error loading quote details');
+            }
+        }
+
+        async function viewOrderDetails(orderNumber) {
+            try {
+                const response = await fetch(`/admin/api/order-details?order_number=${orderNumber}`);
+                const orderData = await response.json();
+                // Implement order details display if needed
+                console.log('Order details:', orderData);
+                alert('Order details: ' + JSON.stringify(orderData));
+            } catch (error) {
+                console.error('Error loading order details:', error);
+                alert('Error loading order details');
+            }
+        }
+
+        async function viewUserDetails(userId) {
+            try {
+                const response = await fetch(`/admin/api/user-details?user_id=${userId}`);
+                const userData = await response.json();
+                displayUserDetails(userData);
+                document.getElementById('userDetailsModal').classList.remove('hidden');
+            } catch (error) {
+                console.error('Error loading user details:', error);
+                alert('Error loading user details');
+            }
+        }
+
+        function displayUserDetails(userData) {
+            const container = document.getElementById('userDetails');
+            const user = userData.user;
+            const stats = userData.stats;
+            
+            container.innerHTML = `
+                <div class="card p-6">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">${user.name}</h2>
+                            <p class="text-gray-400 dark:text-gray-400">${user.designation || 'User'} • ${user.company || 'No Company'}</p>
+                            <p class="text-sm text-gray-400 dark:text-gray-400">${user.email}</p>
+                        </div>
+                        <div class="ml-auto">
+                            <span class="px-3 py-1 rounded-full text-sm font-medium ${user.is_verified ? 'bg-green-600 text-white' : 'bg-yellow-600 text-white'}">
+                                ${user.is_verified ? '✓ Verified' : '⏳ Pending'}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <div class="card p-4">
+                            <div class="text-2xl font-bold text-blue-600">${stats.total_projects}</div>
+                            <div class="text-sm text-gray-400 dark:text-gray-400">Total Projects</div>
+                        </div>
+                        <div class="card p-4">
+                            <div class="text-2xl font-bold text-green-600">${stats.total_orders}</div>
+                            <div class="text-sm text-gray-400 dark:text-gray-400">Total Orders</div>
+                        </div>
+                        <div class="card p-4">
+                            <div class="text-2xl font-bold text-purple-600">₹${stats.total_spent.toLocaleString()}</div>
+                            <div class="text-sm text-gray-400 dark:text-gray-400">Total Spent</div>
+                        </div>
+                        <div class="card p-4">
+                            <div class="text-2xl font-bold text-yellow-600">${user.ub_coins}</div>
+                            <div class="text-sm text-gray-400 dark:text-gray-400">UB Coins</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Contact Information</h3>
+                            <div class="space-y-2">
+                                <p><strong>Email:</strong> ${user.email}</p>
+                                <p><strong>Mobile:</strong> ${user.mobile || 'Not provided'}</p>
+                                <p><strong>Location:</strong> ${user.location || 'Not provided'}</p>
+                                <p><strong>Purpose:</strong> ${user.purpose || 'Not specified'}</p>
+                                <p><strong>Member Since:</strong> ${new Date(user.created_at).toLocaleDateString()}</p>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Activity Summary</h3>
+                            <div class="space-y-2">
+                                <p><strong>Pending Projects:</strong> ${stats.pending_projects}</p>
+                                <p><strong>Completed Projects:</strong> ${stats.completed_projects}</p>
+                                <p><strong>Total Payments:</strong> ${stats.total_payments}</p>
+                                <p><strong>Last Updated:</strong> ${new Date(user.updated_at).toLocaleDateString()}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Recent Projects</h3>
+                        <div class="space-y-3">
+                            ${userData.projects.slice(0, 5).map(project => `
+                                <div class="card p-3">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-medium text-gray-900 dark:text-white">${project.project_name}</h4>
+                                            <p class="text-sm text-gray-400 dark:text-gray-400">${project.description || 'No description'}</p>
+                                            <p class="text-xs text-gray-400 dark:text-gray-400">Created: ${new Date(project.created_at).toLocaleDateString()}</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="px-2 py-1 rounded text-xs font-medium ${project.status === 'completed' ? 'bg-green-600 text-white' : project.status === 'uploaded' ? 'bg-yellow-600 text-white' : 'bg-blue-600 text-white'}">
+                                                ${project.status}
+                                            </span>
+                                            ${project.amount ? `<p class="text-sm font-medium mt-1 text-gray-900 dark:text-white">₹${project.amount}</p>` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                            ${userData.projects.length === 0 ? '<p class="text-gray-400 dark:text-gray-400 italic">No projects found</p>' : ''}
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Recent Orders</h3>
+                        <div class="space-y-3">
+                            ${userData.orders.slice(0, 5).map(order => `
+                                <div class="card p-3">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h4 class="font-medium text-gray-900 dark:text-white">${order.order_number}</h4>
+                                            <p class="text-sm text-gray-400 dark:text-gray-400">Type: ${order.order_type}</p>
+                                            <p class="text-xs text-gray-400 dark:text-gray-400">Created: ${new Date(order.created_at).toLocaleDateString()}</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="px-2 py-1 rounded text-xs font-medium ${order.order_status === 'completed' ? 'bg-green-600 text-white' : order.order_status === 'pending' ? 'bg-yellow-600 text-white' : 'bg-blue-600 text-white'}">
+                                                ${order.order_status}
+                                            </span>
+                                            <p class="text-sm font-medium mt-1 text-gray-900 dark:text-white">₹${order.total_amount}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                            ${userData.orders.length === 0 ? '<p class="text-gray-400 dark:text-gray-400 italic">No orders found</p>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function closeUserDetailsModal() {
+            document.getElementById('userDetailsModal').classList.add('hidden');
+        }
+
+        async function viewMessageDetails(messageId) {
+            try {
+                currentMessageId = messageId;
+                const response = await fetch(`/admin/api/message-details?message_id=${messageId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayMessageDetails(data.data);
+                    document.getElementById('messageDetailsModal').classList.remove('hidden');
+                } else {
+                    alert('Failed to load message details: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Error loading message details:', error);
+                alert('Error loading message details');
+            }
+        }
+
+        function displayMessageDetails(messageData) {
+            const container = document.getElementById('messageDetails');
+            const originalMessage = messageData.message;
+            const replies = messageData.replies;
+            
+            container.innerHTML = `
+                <div class="card p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-medium text-gray-900 dark:text-white">Original Message</h4>
+                        <span class="status-badge status-${originalMessage.status}">${originalMessage.status}</span>
+                    </div>
+                    <div class="mb-3">
+                        <p class="text-sm text-gray-400 dark:text-gray-400"><strong>From:</strong> ${originalMessage.first_name} ${originalMessage.last_name}</p>
+                        <p class="text-sm text-gray-400 dark:text-gray-400"><strong>Email:</strong> ${originalMessage.email}</p>
+                        ${originalMessage.contact_number ? `<p class="text-sm text-gray-400 dark:text-gray-400"><strong>Phone:</strong> ${originalMessage.contact_number}</p>` : ''}
+                        <p class="text-sm text-gray-400 dark:text-gray-400"><strong>Date:</strong> ${originalMessage.created_at}</p>
+                    </div>
+                    <div class="card p-3">
+                        <p class="text-gray-700 dark:text-gray-200">${originalMessage.message}</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-medium text-gray-900 dark:text-white">Support Replies (${replies.length})</h4>
+                        ${replies.length > 0 ? '<span class="text-sm text-green-600 font-medium">✓ Replied</span>' : '<span class="text-sm text-yellow-600 font-medium">⏳ Pending Reply</span>'}
+                    </div>
+                    ${replies.length > 0 ? replies.map((reply, index) => `
+                        <div class="card p-4 border-l-4 border-blue-500">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                        <i class="fas fa-headset text-white text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900 dark:text-white">${reply.admin_name}</p>
+                                        <p class="text-xs text-gray-400 dark:text-gray-400 capitalize">${reply.admin_type} • Reply #${index + 1}</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-gray-400 dark:text-gray-400">${reply.created_at}</p>
+                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-600 text-white">
+                                        <i class="fas fa-reply mr-1"></i>Support Reply
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card p-3 border-l-2 border-blue-500">
+                                <p class="text-gray-700 dark:text-gray-200">${reply.reply_text}</p>
+                            </div>
+                        </div>
+                    `).join('') : '<div class="card p-4 border-l-4 border-yellow-500"><p class="text-gray-400 dark:text-gray-400 italic">No replies yet - This message is waiting for a support response</p></div>'}
+                </div>
+            `;
+        }
+
+        function closeMessageDetailsModal() {
+            document.getElementById('messageDetailsModal').classList.add('hidden');
+        }
+
+        async function markMessageResolved() {
+            if (!currentMessageId) {
+                alert('No message selected');
+                return;
+            }
+
+            if (confirm('Are you sure you want to mark this message as resolved?')) {
+                try {
+                    const response = await fetch('/admin/api/mark-message-resolved', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            message_id: currentMessageId
+                        })
+                    });
+
+                    const data = await response.json();
+                    if (data.success) {
+                        closeMessageDetailsModal();
+                        loadMessages();
+                        alert('Message marked as resolved');
+                    } else {
+                        alert('Failed to mark message as resolved: ' + data.error);
+                    }
+                } catch (error) {
+                    console.error('Error marking message as resolved:', error);
+                    alert('Error marking message as resolved');
+                }
+            }
+        }
+
+        async function viewProjectDetails(projectId) {
+            try {
+                const response = await fetch(`/admin/api/project-details?project_id=${projectId}`);
+                const projectData = await response.json();
+                console.log('Project details:', projectData);
+                alert('Project details: ' + JSON.stringify(projectData));
+            } catch (error) {
+                console.error('Error loading project details:', error);
+                alert('Error loading project details');
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                fetch('/admin/logout', {
+                    method: 'POST',
+                    credentials: 'same-origin'
+                }).then(() => {
+                    window.location.href = '/admin/signin';
+                });
+            }
+        }
+
+        // Auto-refresh data every 30 seconds
+        setInterval(() => {
+            loadDashboardData();
+            loadQuotes();
+            loadOrders();
+            loadMessages();
+        }, 30000);
+    </script>
+</body>
+</html>

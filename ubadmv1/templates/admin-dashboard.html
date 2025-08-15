@@ -1,0 +1,3010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Unbound3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Test Chart.js loading immediately
+        console.log('Chart.js loading test...');
+        if (typeof Chart !== 'undefined') {
+            console.log('✅ Chart.js loaded successfully');
+        } else {
+            console.error('❌ Chart.js failed to load');
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+        }
+        
+        .brand-3d {
+            color: #3b82f6;
+        }
+        
+        .sidebar {
+            background: #000000;
+            border-right: 1px solid #1f2937;
+        }
+        
+        .card {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .smooth-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .professional-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #3b82f6;
+            border-left: 4px solid #3b82f6;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .professional-btn:hover {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .nav-item {
+            background: transparent;
+            border: 1px solid transparent;
+            border-left: 4px solid transparent;
+            color: #9ca3af;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            margin: 4px 0;
+        }
+        
+        .nav-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: rgba(59, 130, 246, 0.3);
+            border-left-color: #3b82f6;
+            color: white;
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-color: #3b82f6;
+            border-left-color: #3b82f6;
+            color: white;
+        }
+        
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+        
+        .status-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-new {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        
+        .status-replied {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+        
+        .status-resolved {
+            background: rgba(147, 51, 234, 0.2);
+            color: #a855f7;
+            border: 1px solid rgba(147, 51, 234, 0.3);
+        }
+        
+        .message-card {
+            transition: all 0.3s ease;
+        }
+        
+        .message-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .alert-success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #86efac;
+        }
+        
+        .alert-success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #86efac;
+        }
+
+        /* Updated tab styles */
+        .tab-container {
+            background: rgba(17, 24, 39, 0.9);
+            border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+            padding: 8px 16px;
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            color: #9ca3af;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab:hover {
+            color: #d1d5db;
+        }
+
+        .tab.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 4px;
+        }
+
+        .quote-tab {
+            display: none;
+        }
+
+        .quote-tab.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Sidebar -->
+    <div class="fixed inset-y-0 left-0 w-64 sidebar">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="p-6">
+                <span class="text-2xl justify-center font-bold">Unbound<span class="brand-3d">3D</span></span>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex-1 p-6">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" onclick="showSection('quotes')">
+                            <i class="fas fa-file-invoice"></i>
+                            <span>Quotes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" onclick="showSection('orders')">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" onclick="showSection('payments')">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Payments</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" onclick="showSection('users')">
+                            <i class="fas fa-users"></i>
+                            <span>Users</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" onclick="showSection('analytics')">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" onclick="showSection('messages')">
+                            <i class="fas fa-envelope"></i>
+                            <span>Messages</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" onclick="showSection('profile')">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" onclick="showSection('admin-controls')">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Admin Controls</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- User Profile -->
+            <div class="p-6 border-t border-gray-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user-shield text-white"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium" id="adminName">Loading...</p>
+                        <p class="text-sm text-gray-400" id="adminType">Administrator</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="mt-4 w-full bg-red-600 hover:bg-red-700 py-2 px-4 rounded-lg text-sm font-medium smooth-transition">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="ml-64 p-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold mb-2">Admin Dashboard</h1>
+            <p class="text-gray-400">Manage quotes, orders, and platform operations</p>
+        </div>
+        
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8" id="statsCards">
+                <!-- Stats will be loaded here -->
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4">Recent Quote Requests</h3>
+                    <div id="recentQuotes" class="space-y-4">
+                        <!-- Recent quotes will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4">Active Print Jobs</h3>
+                    <div id="activeJobs" class="space-y-4">
+                        <!-- Active jobs will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quote Management Section -->
+        <div id="quotes" class="section hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold mb-2">Quote Management</h2>
+                <p class="text-gray-400">Review and provide quotes for client projects</p>
+            </div>
+            
+            <div class="card p-6 rounded-lg">
+                <div class="tab-container">
+                    <div class="tab active" onclick="showQuoteTab('pending-quotes')">Pending Quotes</div>
+                    <div class="tab" onclick="showQuoteTab('quoted')">Quoted</div>
+                    <div class="tab" onclick="showQuoteTab('paid')">Paid</div>
+                </div>
+                
+                <div id="pending-quotes" class="quote-tab active">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-700">
+                                    <th class="text-left py-3">Project ID</th>
+                                    <th class="text-left py-3">Project Name</th>
+                                    <th class="text-left py-3">Client</th>
+                                    <th class="text-left py-3">File Count</th>
+                                    <th class="text-left py-3">Submitted</th>
+                                    <th class="text-left py-3">Status</th>
+                                    <th class="text-left py-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pendingQuotesTableBody">
+                                <!-- Pending quotes will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="quoted" class="quote-tab">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-700">
+                                    <th class="text-left py-3">Project ID</th>
+                                    <th class="text-left py-3">Project Name</th>
+                                    <th class="text-left py-3">Client</th>
+                                    <th class="text-left py-3">Quote Amount</th>
+                                    <th class="text-left py-3">Quoted Date</th>
+                                    <th class="text-left py-3">Status</th>
+                                    <th class="text-left py-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="quotedTableBody">
+                                <!-- Quoted projects will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="paid" class="quote-tab">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-700">
+                                    <th class="text-left py-3">Project ID</th>
+                                    <th class="text-left py-3">Project Name</th>
+                                    <th class="text-left py-3">Client</th>
+                                    <th class="text-left py-3">Amount Paid</th>
+                                    <th class="text-left py-3">Payment Date</th>
+                                    <th class="text-left py-3">Status</th>
+                                    <th class="text-left py-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paidTableBody">
+                                <!-- Paid projects will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Order Management Section -->
+        <div id="orders" class="section hidden">
+            <div class="mb-6 flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">Order Management</h2>
+                    <p class="text-gray-400">Track and manage all active orders</p>
+                </div>
+                <button onclick="syncPaymentsToOrders()" class="professional-btn flex-shrink-0 ml-4">
+                    <i class="fas fa-sync mr-2"></i> Sync Payments to Orders
+                </button>
+            </div>
+            
+            <div class="card p-6 rounded-lg">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-gray-700">
+                                <th class="text-left py-3">Order ID</th>
+                                <th class="text-left py-3">Project ID</th>
+                                <th class="text-left py-3">Client</th>
+                                <th class="text-left py-3">Amount</th>
+                                <th class="text-left py-3">Status</th>
+                                <th class="text-left py-3">Created</th>
+                                <th class="text-left py-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Records Section -->
+        <div id="payments" class="section hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold mb-2">Payment Records</h2>
+                <p class="text-gray-400">View all payment transactions from the database</p>
+            </div>
+            
+            <div class="card p-6 rounded-lg">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-gray-700">
+                                <th class="text-left py-3">Payment ID</th>
+                                <th class="text-left py-3">Order ID</th>
+                                <th class="text-left py-3">Project ID</th>
+                                <th class="text-left py-3">Amount</th>
+                                <th class="text-left py-3">Status</th>
+                                <th class="text-left py-3">Razorpay ID</th>
+                                <th class="text-left py-3">Created</th>
+                                <th class="text-left py-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentRecordsTableBody">
+                            <!-- Payment records will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- User Management Section -->
+        <div id="users" class="section hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold mb-2">User Management</h2>
+                <p class="text-gray-400">Manage clients and their accounts</p>
+            </div>
+            
+            <div class="card p-6 rounded-lg">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-gray-700">
+                                <th class="text-left py-3">User ID</th>
+                                <th class="text-left py-3">Name</th>
+                                <th class="text-left py-3">Email</th>
+                                <th class="text-left py-3">Purpose</th>
+                                <th class="text-left py-3">Verified</th>
+                                <th class="text-left py-3">Joined</th>
+                                <th class="text-left py-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Analytics Section -->
+        <div id="analytics" class="section hidden">
+            <div class="mb-6 flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">Analytics & Reports</h2>
+                    <p class="text-gray-400">Platform performance and business insights</p>
+                </div>
+                <button onclick="showSection('payments')" class="professional-btn flex-shrink-0 ml-4">
+                    <i class="fas fa-credit-card mr-2"></i> View Payment Records
+                </button>
+            </div>
+            
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="card p-6 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400">Total Revenue</p>
+                            <p id="totalRevenueCard" class="text-2xl font-bold text-green-400">₹0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-rupee-sign text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card p-6 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400">Total Orders</p>
+                            <p id="totalOrdersCard" class="text-2xl font-bold text-blue-400">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-shopping-cart text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card p-6 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400">Total Payments</p>
+                            <p id="totalPaymentsCard" class="text-2xl font-bold text-purple-400">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-credit-card text-white"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card p-6 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400">Success Rate</p>
+                            <p id="successRateCard" class="text-2xl font-bold text-yellow-400">0%</p>
+                        </div>
+                        <div class="w-12 h-12 bg-yellow-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="card p-6 rounded-lg">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold">Monthly Revenue Trends</h3>
+                            <p class="text-sm text-gray-400">Revenue by month for the last 12 months</p>
+                        </div>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="card p-6 rounded-lg">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold">Payment Status Distribution</h3>
+                            <p class="text-sm text-gray-400">Successful, triggered, and failed payments</p>
+                        </div>
+                        <button onclick="createPaymentChartOnly(); alert('Payment chart created!');" class="px-3 py-1 bg-green-600 text-white text-sm rounded hover:bg-green-700">
+                            <i class="fas fa-chart-pie mr-1"></i>Show Chart
+                        </button>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="paymentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Detailed Analytics -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4">Revenue Analytics</h3>
+                    <div id="revenueAnalytics" class="space-y-4">
+                        <!-- Revenue data will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4">Order Statistics</h3>
+                    <div id="orderStatistics" class="space-y-4">
+                        <!-- Order statistics will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4">Payment Insights</h3>
+                    <div id="paymentInsights" class="space-y-4">
+                        <!-- Payment insights will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Messages Section -->
+        <div id="messages" class="section hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold mb-2">Contact Messages</h2>
+                <p class="text-gray-400">Manage customer inquiries and support requests</p>
+            </div>
+            
+            <!-- Message Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="card p-4 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-blue-600 rounded-lg">
+                            <i class="fas fa-envelope text-white"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-400">Total Messages</p>
+                            <p class="text-xl font-bold" id="totalMessages">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-4 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-yellow-600 rounded-lg">
+                            <i class="fas fa-clock text-white"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-400">New Messages</p>
+                            <p class="text-xl font-bold" id="newMessages">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-4 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-green-600 rounded-lg">
+                            <i class="fas fa-reply text-white"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-400">Replied</p>
+                            <p class="text-xl font-bold" id="repliedMessages">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-4 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-purple-600 rounded-lg">
+                            <i class="fas fa-check-circle text-white"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-400">Resolved</p>
+                            <p class="text-xl font-bold" id="resolvedMessages">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Messages List -->
+            <div class="card p-6 rounded-lg">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">Recent Messages</h3>
+                    <div class="flex space-x-2">
+                        <button onclick="loadMessages()" class="professional-btn text-sm">
+                            <i class="fas fa-refresh"></i>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+                <div id="messagesList" class="space-y-4">
+                    <!-- Messages will be loaded here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Reply Modal -->
+        <div id="replyModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+            <div class="card p-6 rounded-lg max-w-2xl w-full mx-4 max-h-[80vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">Reply to Message</h3>
+                    <button onclick="closeReplyModal()" class="text-gray-400 hover:text-white">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div id="originalMessage" class="mb-4 p-4 bg-gray-700 rounded-lg">
+                    <!-- Original message will be displayed here -->
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Your Reply</label>
+                        <textarea id="replyText" rows="6" class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500" placeholder="Type your reply here..."></textarea>
+                    </div>
+                    <div class="flex justify-end space-x-2">
+                        <button onclick="closeReplyModal()" class="px-4 py-2 bg-gray-600 hover:bg-gray-700 rounded-lg text-sm">
+                            Cancel
+                        </button>
+                        <button onclick="sendReply()" class="professional-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Reply
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Message Details Modal -->
+        <div id="messageDetailsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+            <div class="card p-6 rounded-lg max-w-4xl w-full mx-4 max-h-[80vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">Message Details</h3>
+                    <button onclick="closeMessageDetailsModal()" class="text-gray-400 hover:text-white">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div id="messageDetailsContent">
+                    <!-- Message details will be loaded here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Profile Section -->
+        <div id="profile" class="section hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold mb-2">Admin Profile</h2>
+                <p class="text-gray-400">Manage your account settings and preferences</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Profile Information -->
+                <div class="card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4">Profile Information</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Full Name</label>
+                            <input type="text" id="profileName" class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" id="profileEmail" class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Admin Type</label>
+                            <input type="text" id="profileAdminType" class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Designation</label>
+                            <input type="text" id="profileDesignation" class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Location</label>
+                            <input type="text" id="profileLocation" class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Mobile</label>
+                            <input type="text" id="profileMobile" class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500" readonly>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Change Password -->
+                <div class="card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4">Change Password</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Current Password</label>
+                            <input type="password" id="currentPassword" class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">New Password</label>
+                            <input type="password" id="newPassword" class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500">
+                        </div>
+                        <button onclick="changePassword()" class="professional-btn w-full justify-center">
+                            <i class="fas fa-key"></i>
+                            Change Password
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alert Container -->
+            <div id="profileAlertContainer" class="mt-4"></div>
+        </div>
+        
+        <!-- Admin Controls Section -->
+        <div id="admin-controls" class="section hidden">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold mb-2">Admin Controls</h2>
+                <p class="text-gray-400">Manage access for tech and support admins</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Admin List -->
+                <div class="card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4">Current Admins</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-700">
+                                    <th class="text-left py-3">Name</th>
+                                    <th class="text-left py-3">Type</th>
+                                    <th class="text-left py-3">Status</th>
+                                    <th class="text-left py-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminsTableBody">
+                                <!-- Admins will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Admin Actions -->
+                <div class="card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-4">Admin Actions</h3>
+                    
+                    <!-- Grant Access -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold mb-3">Grant Access</h4>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Admin Type</label>
+                                <select id="grantAdminType" class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500">
+                                    <option value="">Select Admin Type</option>
+                                    <option value="techadmin">Tech Admin</option>
+                                    <option value="support">Support Admin</option>
+                                </select>
+                            </div>
+                            <button onclick="grantAdminAccess()" class="professional-btn w-full justify-center">
+                                <i class="fas fa-plus"></i>
+                                Grant Access
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Revoke Access -->
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3">Revoke Access</h4>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Select Admin</label>
+                                <select id="revokeAdminSelect" class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500">
+                                    <option value="">Select Admin to Revoke</option>
+                                </select>
+                            </div>
+                            <button onclick="revokeAdminAccess()" class="w-full bg-red-600 hover:bg-red-700 py-2 px-4 rounded-lg text-sm font-medium smooth-transition">
+                                <i class="fas fa-user-times"></i>
+                                Revoke Access
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alert Container -->
+            <div id="adminControlsAlertContainer" class="mt-4"></div>
+        </div>
+    </div>
+    
+    <!-- Quote Modal -->
+    <div id="quoteModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="card p-8 rounded-lg max-w-md w-full mx-4">
+            <h3 class="text-xl font-bold mb-4">Create Quote</h3>
+            <div id="quoteAlertContainer"></div>
+            
+            <form id="quoteForm" class="space-y-4">
+                <input type="hidden" id="quoteProjectId" name="project_id">
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Printing Cost (₹)</label>
+                    <input type="number" name="printing_cost" id="printingCost" step="0.01" required class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500" onchange="calculateTotal()">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Post Processing (₹)</label>
+                    <input type="number" name="post_processing" id="postProcessing" step="0.01" required class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500" onchange="calculateTotal()">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Consultation (₹)</label>
+                    <input type="number" name="consultation" id="consultation" step="0.01" required class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500" onchange="calculateTotal()">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Printing Time (hours)</label>
+                    <input type="number" name="printing_time" step="0.5" required class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500">
+                </div>
+                
+                <div class="bg-gray-800 p-4 rounded-lg">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium">Printing Cost:</span>
+                        <span id="printingCostDisplay">₹0.00</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium">Post Processing:</span>
+                        <span id="postProcessingDisplay">₹0.00</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium">Consultation:</span>
+                        <span id="consultationDisplay">₹0.00</span>
+                    </div>
+                    <div class="border-t border-gray-600 pt-2">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold">Grand Total:</span>
+                            <span id="grandTotalDisplay" class="font-bold text-lg text-green-400">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Total Quote (₹)</label>
+                    <input type="number" name="total_price" id="totalPrice" required class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500" readonly>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Notes</label>
+                    <textarea name="notes" rows="3" class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white focus:outline-none focus:border-blue-500" placeholder="Additional notes for the client..."></textarea>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" class="professional-btn flex-1 justify-center">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Quote
+                    </button>
+                    <button type="button" onclick="closeQuoteModal()" class="professional-btn flex-1 justify-center">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- View Quote Modal -->
+    <div id="viewQuoteModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="card p-8 rounded-lg max-w-lg w-full mx-4">
+            <h3 class="text-xl font-bold mb-4">Quote Details</h3>
+            <div id="viewQuoteContent">
+                <!-- Quote details will be loaded here -->
+            </div>
+            <div class="flex justify-end mt-6">
+                <button type="button" onclick="closeViewQuoteModal()" class="professional-btn">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- View Files Modal -->
+    <div id="viewFilesModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="max-w-6xl w-full mx-4 max-h-screen">
+            <div class="bg-gray-900 rounded-lg p-8 shadow-lg border border-gray-700 max-h-[90vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">Project Files</h3>
+                    <button onclick="closeViewFilesModal()" class="text-gray-400 hover:text-white">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="viewFilesContent">
+                    <!-- Project files will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentAdmin = null;
+        
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            // Test connection after 1 second
+            setTimeout(testConnection, 1000);
+            // Check connection status after 2 seconds
+            setTimeout(checkConnectionStatus, 2000);
+            
+            // Create demo charts after page loads
+            setTimeout(() => {
+                console.log('Page loaded, attempting to create demo charts...');
+                createDemoCharts();
+            }, 2000);
+        });
+        
+        function checkAuth() {
+            fetch('/admin/check-auth')
+                .then(response => response.json())
+                .then(result => {
+                    if (result.success) {
+                        currentAdmin = result.admin;
+                        document.getElementById('adminName').textContent = result.admin.name;
+                        document.getElementById('adminType').textContent = result.admin.admin_type;
+                        loadDashboardData();
+                    } else {
+                        window.location.href = '/admin/signin';
+                    }
+                })
+                .catch(error => {
+                    console.error('Auth check failed:', error);
+                    window.location.href = '/admin/signin';
+                });
+        }
+        
+        function logout() {
+            fetch('/admin/logout', { method: 'POST' })
+                .then(() => {
+                    window.location.href = '/admin/signin';
+                })
+                .catch(error => {
+                    console.error('Logout failed:', error);
+                    window.location.href = '/admin/signin';
+                });
+        }
+        
+        function loadDashboardData() {
+            loadStats();
+            loadRecentQuotes();
+            loadActiveJobs();
+        }
+        
+        function loadStats() {
+            console.log('🔄 Loading dashboard stats...');
+            fetch('/admin/api/stats')
+                .then(response => {
+                    console.log('📊 Stats API response status:', response.status);
+                    console.log('📊 Stats API response headers:', response.headers);
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(stats => {
+                    console.log('✅ Dashboard stats loaded successfully:', stats);
+                    const statsContainer = document.getElementById('statsCards');
+                    
+                    if (!stats || Object.keys(stats).length === 0) {
+                        console.warn('⚠️ Stats object is empty or null');
+                        statsContainer.innerHTML = `
+                            <div class="card p-6 rounded-lg">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-400 text-sm">No Data Available</p>
+                                        <p class="text-2xl font-bold text-yellow-400">0</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-yellow-600 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-exclamation-triangle text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    statsContainer.innerHTML = `
+                        <div class="card p-6 rounded-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm">Pending Quotes</p>
+                                    <p class="text-2xl font-bold">${stats.pending_quotes || 0}</p>
+                                </div>
+                                <div class="w-12 h-12 bg-yellow-600 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-file-invoice text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card p-6 rounded-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm">Active Orders</p>
+                                    <p class="text-2xl font-bold">${stats.active_orders || 0}</p>
+                                </div>
+                                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-shopping-cart text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card p-6 rounded-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm">Total Users</p>
+                                    <p class="text-2xl font-bold">${stats.total_users || 0}</p>
+                                </div>
+                                <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-users text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card p-6 rounded-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm">Monthly Revenue</p>
+                                    <p class="text-2xl font-bold">₹${(stats.monthly_revenue || 0).toLocaleString()}</p>
+                                </div>
+                                <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-rupee-sign text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                })
+                .catch(error => {
+                    console.error('❌ Error loading stats:', error);
+                    console.error('❌ Error details:', {
+                        message: error.message,
+                        stack: error.stack
+                    });
+                    
+                    const statsContainer = document.getElementById('statsCards');
+                    statsContainer.innerHTML = `
+                        <div class="card p-6 rounded-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm">Error Loading Stats</p>
+                                    <p class="text-2xl font-bold text-red-400">Failed</p>
+                                    <p class="text-xs text-red-300">${error.message}</p>
+                                </div>
+                                <div class="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-exclamation-triangle text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+        }
+        
+        function loadRecentQuotes() {
+            fetch('/admin/api/pending-quotes')
+                .then(response => response.json())
+                .then(quotes => {
+                    const container = document.getElementById('recentQuotes');
+                    if (quotes.length === 0) {
+                        container.innerHTML = '<p class="text-gray-400">No pending quotes</p>';
+                        return;
+                    }
+                    
+                    container.innerHTML = quotes.slice(0, 3).map(quote => `
+                        <div class="flex items-center justify-between p-4 bg-gray-800 rounded-lg">
+                            <div>
+                                <p class="font-medium">${quote.project_name} - ${quote.user_name}</p>
+                                <p class="text-sm text-gray-400">${quote.file_count} files, ${quote.purpose}</p>
+                            </div>
+                            <button onclick="openQuoteModal('${quote.project_id}')" class="professional-btn text-sm">
+                                <i class="fas fa-quote-left"></i>
+                                Quote
+                            </button>
+                        </div>
+                    `).join('');
+                })
+                .catch(error => console.error('Error loading recent quotes:', error));
+        }
+        
+        function loadActiveJobs() {
+            fetch('/admin/api/active-orders')
+                .then(response => response.json())
+                .then(orders => {
+                    const container = document.getElementById('activeJobs');
+                    if (orders.length === 0) {
+                        container.innerHTML = '<p class="text-gray-400">No active jobs</p>';
+                        return;
+                    }
+                    
+                    container.innerHTML = orders.slice(0, 3).map(order => `
+                        <div class="flex items-center justify-between p-4 bg-gray-800 rounded-lg">
+                            <div>
+                                <p class="font-medium">Order ${order.order_id}</p>
+                                <p class="text-sm text-gray-400">${order.user_name} - ${order.order_status}</p>
+                            </div>
+                            <span class="bg-blue-600 px-2 py-1 rounded text-xs">${order.order_status}</span>
+                        </div>
+                    `).join('');
+                })
+                .catch(error => console.error('Error loading active jobs:', error));
+        }
+        
+        // Section navigation
+        function showSection(sectionName) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            document.getElementById(sectionName).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-item').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            event.target.closest('.nav-item').classList.add('active');
+            
+            // Load section-specific data
+            switch(sectionName) {
+                case 'quotes':
+                    showQuoteTab('pending-quotes');
+                    break;
+                case 'orders':
+                    loadOrders();
+                    break;
+                case 'payments':
+                    loadPaymentRecords();
+                    break;
+                case 'users':
+                    loadUsers();
+                    break;
+                case 'analytics':
+                    loadAnalytics();
+                    // Ensure charts are created even if API fails
+                    setTimeout(() => {
+                        console.log('Analytics section loaded, creating charts...');
+                        if (!window.revenueChart) {
+                            console.log('Creating demo revenue chart...');
+                            createRevenueChart(null);
+                        }
+                        if (!window.paymentChart) {
+                            console.log('Creating demo payment chart...');
+                            createPaymentChart(null);
+                        }
+                    }, 1000);
+                    
+                    // Force create payment chart after 2 seconds
+                    setTimeout(() => {
+                        console.log('Force creating payment chart...');
+                        createPaymentChart(null);
+                    }, 2000);
+                    break;
+                case 'messages':
+                    loadMessages();
+                    break;
+                case 'admin-controls':
+                    loadAdminControls();
+                    break;
+                case 'profile':
+                    loadProfile();
+                    break;
+            }
+        }
+
+        // Quote tab navigation
+        function showQuoteTab(tabName) {
+            document.querySelectorAll('.quote-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (tabName === 'pending-quotes') {
+                loadPendingQuotes();
+            } else if (tabName === 'quoted') {
+                loadQuotedProjects();
+            } else if (tabName === 'paid') {
+                loadPaidProjects();
+            }
+        }
+        
+        function loadPendingQuotes() {
+            fetch('/admin/api/pending-quotes')
+                .then(response => response.json())
+                .then(quotes => {
+                    const tbody = document.getElementById('pendingQuotesTableBody');
+                    tbody.innerHTML = quotes.map(quote => `
+                        <tr class="border-b border-gray-800">
+                            <td class="py-4">${quote.project_id}</td>
+                            <td class="py-4">${quote.project_name}</td>
+                            <td class="py-4">${quote.user_name}</td>
+                            <td class="py-4 text-center">${quote.file_count}</td>
+                            <td class="py-4">${new Date(quote.created_at).toLocaleDateString()}</td>
+                            <td class="py-4">
+                                <span class="bg-yellow-600 px-2 py-1 rounded text-xs">Pending</span>
+                            </td>
+                            <td class="py-4">
+                                <button onclick="openViewFilesModal('${quote.project_id}')" class="professional-btn text-sm mr-2 bg-gray-700 border-blue-400">
+                                    View Files
+                                </button>
+                                <button onclick="openQuoteModal('${quote.project_id}')" class="professional-btn text-sm">
+                                    Set Quote
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                })
+                .catch(error => console.error('Error loading pending quotes:', error));
+        }
+
+        function loadQuotedProjects() {
+            fetch('/admin/api/quoted-projects')
+                .then(response => response.json())
+                .then(quotes => {
+                    const tbody = document.getElementById('quotedTableBody');
+                    tbody.innerHTML = quotes.map(quote => `
+                        <tr class="border-b border-gray-800">
+                            <td class="py-4">${quote.project_id}</td>
+                            <td class="py-4">${quote.project_name}</td>
+                            <td class="py-4">${quote.user_name}</td>
+                            <td class="py-4">₹${(quote.total_price || 0).toLocaleString()}</td>
+                            <td class="py-4">${new Date(quote.quoted_at).toLocaleDateString()}</td>
+                            <td class="py-4">
+                                <span class="bg-blue-600 px-2 py-1 rounded text-xs">Quoted</span>
+                            </td>
+                            <td class="py-4">
+                                <button onclick="openViewQuoteModal('${quote.project_id}')" class="professional-btn text-sm bg-gray-700 border-blue-400">
+                                    View Quote
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                })
+                .catch(error => console.error('Error loading quoted projects:', error));
+        }
+        
+        function loadPaidProjects() {
+            fetch('/admin/api/paid-projects')
+                .then(response => response.json())
+                .then(paidProjects => {
+                    const tbody = document.getElementById('paidTableBody');
+                    tbody.innerHTML = paidProjects.map(project => {
+                        const statusClass = project.status === 'printing' ? 'bg-yellow-600' : 'bg-green-600';
+                        const statusText = project.status === 'printing' ? 'Printing' : 'Paid';
+                        const showPrintButton = project.status !== 'printing';
+                        
+                        return `
+                            <tr class="border-b border-gray-800">
+                                <td class="py-4">${project.project_id}</td>
+                                <td class="py-4">${project.project_name}</td>
+                                <td class="py-4">${project.user_name}</td>
+                                <td class="py-4">₹${(project.paid_amount || project.total_price || 0).toLocaleString()}</td>
+                                <td class="py-4">${project.payment_date ? new Date(project.payment_date).toLocaleDateString() : 'N/A'}</td>
+                                <td class="py-4">
+                                    <span class="${statusClass} px-2 py-1 rounded text-xs">${statusText}</span>
+                                </td>
+                                <td class="py-4">
+                                    <button onclick="openViewQuoteModal('${project.project_id}')" class="professional-btn text-sm bg-gray-700 border-green-400">
+                                        View Details
+                                    </button>
+                                    ${showPrintButton ? `<button onclick="startPrinting('${project.project_id}')" class="professional-btn text-sm bg-green-700 border-green-400 ml-2">
+                                        Start Printing
+                                    </button>` : ''}
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                })
+                .catch(error => console.error('Error loading paid projects:', error));
+        }
+        
+        function loadOrders() {
+            fetch('/admin/api/orders')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(orders => {
+                    console.log('Orders loaded:', orders);
+                    const tbody = document.getElementById('ordersTableBody');
+                    if (orders.length === 0) {
+                        tbody.innerHTML = `
+                            <tr class="border-b border-gray-800">
+                                <td colspan="7" class="py-8 text-center text-gray-400">
+                                    No orders found
+                                </td>
+                            </tr>
+                        `;
+                        return;
+                    }
+                    tbody.innerHTML = orders.map(order => `
+                        <tr class="border-b border-gray-800">
+                            <td class="py-4">${order.order_id}</td>
+                            <td class="py-4">${order.project_id || 'N/A'}</td>
+                            <td class="py-4">${order.user_name}</td>
+                            <td class="py-4">₹${order.total_amount}</td>
+                            <td class="py-4">
+                                <span class="bg-blue-600 px-2 py-1 rounded text-xs">${order.order_status}</span>
+                            </td>
+                            <td class="py-4">${new Date(order.created_at).toLocaleDateString()}</td>
+                            <td class="py-4">
+                                <select onchange="updateOrderStatus('${order.order_id}', this.value)" class="bg-gray-700 text-white px-2 py-1 rounded text-sm">
+                                    <option value="pending" ${order.order_status === 'pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="approved" ${order.order_status === 'approved' ? 'selected' : ''}>Approved</option>
+                                    <option value="printing" ${order.order_status === 'printing' ? 'selected' : ''}>Printing</option>
+                                    <option value="completed" ${order.order_status === 'completed' ? 'selected' : ''}>Completed</option>
+                                    <option value="shipped" ${order.order_status === 'shipped' ? 'selected' : ''}>Shipped</option>
+                                    <option value="delivered" ${order.order_status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                                </select>
+                            </td>
+                        </tr>
+                    `).join('');
+                })
+                .catch(error => {
+                    console.error('Error loading orders:', error);
+                    const tbody = document.getElementById('ordersTableBody');
+                    tbody.innerHTML = `
+                        <tr class="border-b border-gray-800">
+                            <td colspan="7" class="py-8 text-center text-red-400">
+                                Error loading orders: ${error.message}
+                            </td>
+                        </tr>
+                    `;
+                });
+        }
+        
+        function syncPaymentsToOrders() {
+            if (confirm('This will sync all existing payments to orders. Continue?')) {
+                fetch('/admin/api/sync-payments-to-orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Payments synced successfully!');
+                        loadOrders(); // Refresh the orders table
+                    } else {
+                        alert('Error syncing payments: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error syncing payments:', error);
+                    alert('Error syncing payments');
+                });
+            }
+        }
+        
+        function loadUsers() {
+            fetch('/admin/api/users')
+                .then(response => response.json())
+                .then(users => {
+                    const tbody = document.getElementById('usersTableBody');
+                    tbody.innerHTML = users.map(user => `
+                        <tr class="border-b border-gray-800">
+                            <td class="py-4">${user.user_id}</td>
+                            <td class="py-4">${user.name}</td>
+                            <td class="py-4">${user.email}</td>
+                            <td class="py-4">
+                                <span class="bg-${user.purpose === 'industry' ? 'purple' : 'green'}-600 px-2 py-1 rounded text-xs">
+                                    ${user.purpose}
+                                </span>
+                            </td>
+                            <td class="py-4">
+                                <span class="bg-${user.is_verified ? 'green' : 'red'}-600 px-2 py-1 rounded text-xs">
+                                    ${user.is_verified ? 'Yes' : 'No'}
+                                </span>
+                            </td>
+                            <td class="py-4">${new Date(user.created_at).toLocaleDateString()}</td>
+                            <td class="py-4">
+                                <button onclick="deleteUser('${user.user_id}')" class="text-red-400 hover:text-red-300 text-sm">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                })
+                .catch(error => console.error('Error loading users:', error));
+        }
+        
+        function loadAnalytics() {
+            console.log('Loading analytics...');
+            const revenueContainer = document.getElementById('revenueAnalytics');
+            const orderContainer = document.getElementById('orderStatistics');
+            const paymentContainer = document.getElementById('paymentInsights');
+            
+            // Check if chart canvases exist
+            const revenueCanvas = document.getElementById('revenueChart');
+            const paymentCanvas = document.getElementById('paymentChart');
+            console.log('Revenue canvas exists:', !!revenueCanvas);
+            console.log('Payment canvas exists:', !!paymentCanvas);
+            
+            // Load stats and update summary cards
+            fetch('/admin/api/stats')
+                .then(response => response.json())
+                .then(stats => {
+                    // Update summary cards
+                    document.getElementById('totalRevenueCard').textContent = `₹${(stats.total_revenue || 0).toLocaleString()}`;
+                    document.getElementById('totalOrdersCard').textContent = stats.total_orders || 0;
+                    document.getElementById('totalPaymentsCard').textContent = stats.total_payments || 0;
+                    document.getElementById('successRateCard').textContent = `${stats.success_rate || 0}%`;
+                    
+                    revenueContainer.innerHTML = `
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-medium">Today's Revenue</span>
+                            <span class="text-lg font-bold text-green-400">₹${(stats.today_revenue || 0).toLocaleString()}</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-medium">This Week</span>
+                            <span class="text-lg font-bold text-blue-400">₹${(stats.weekly_revenue || 0).toLocaleString()}</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-medium">This Month</span>
+                            <span class="text-xl font-bold text-green-400">₹${(stats.monthly_revenue || 0).toLocaleString()}</span>
+                        </div>
+                        <div class="border-t border-gray-600 pt-3">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold">Total Revenue</span>
+                                <span class="text-2xl font-bold text-green-400">₹${(stats.total_revenue || 0).toLocaleString()}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    orderContainer.innerHTML = `
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-medium">Total Orders</span>
+                            <span class="text-xl font-bold text-blue-400">${stats.total_orders || 0}</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-medium">Completed</span>
+                            <span class="text-lg font-bold text-green-400">${stats.completed_orders || 0}</span>
+                        </div>
+                        <div class="border-t border-gray-600 pt-3">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold">Success Rate</span>
+                                <span class="text-xl font-bold text-green-400">${stats.success_rate || 0}%</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex justify-between items-center text-sm">
+                                <span>Pending Quotes</span>
+                                <span class="text-yellow-400">${stats.pending_quotes || 0}</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span>Active Orders</span>
+                                <span class="text-blue-400">${stats.active_orders || 0}</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span>Total Users</span>
+                                <span class="text-purple-400">${stats.total_users || 0}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    paymentContainer.innerHTML = `
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-medium">Total Payments</span>
+                            <span class="text-xl font-bold text-blue-400">${stats.total_payments || 0}</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-medium">Pending Payments</span>
+                            <span class="text-lg font-bold text-yellow-400">${stats.pending_payments || 0}</span>
+                        </div>
+                        <div class="border-t border-gray-600 pt-3">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold">Avg Payment</span>
+                                <span class="text-xl font-bold text-green-400">₹${(stats.avg_payment_amount || 0).toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex justify-between items-center text-sm">
+                                <span>Payment Success Rate</span>
+                                <span class="text-green-400">${stats.total_payments > 0 ? Math.round(((stats.total_payments - stats.pending_payments) / stats.total_payments) * 100) : 0}%</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span>Revenue per Payment</span>
+                                <span class="text-blue-400">₹${stats.total_payments > 0 ? (stats.total_revenue / stats.total_payments).toFixed(2) : 0}</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span>Monthly Growth</span>
+                                <span class="text-green-400">${stats.monthly_revenue > 0 ? '📈' : '📊'}</span>
+                            </div>
+                        </div>
+                    `;
+                })
+                .catch(error => console.error('Error loading analytics:', error));
+            
+            // Load chart data
+            console.log('Fetching chart data from /admin/api/chart-data...');
+            fetch('/admin/api/chart-data')
+                .then(response => {
+                    console.log('Chart data response status:', response.status);
+                    return response.json();
+                })
+                .then(chartData => {
+                    console.log('Chart data received:', chartData);
+                    if (chartData.revenue_trends) {
+                        createRevenueChart(chartData.revenue_trends);
+                    } else {
+                        console.warn('No revenue trends data available');
+                        createRevenueChart(null); // This will show fallback data
+                    }
+                    if (chartData.payment_distribution) {
+                        createPaymentChart(chartData.payment_distribution);
+                    } else {
+                        console.warn('No payment distribution data available');
+                        createPaymentChart(null); // This will show fallback data
+                    }
+                    
+                    // Show message if no data available
+                    if (!chartData.revenue_trends && !chartData.payment_distribution) {
+                        const revenueContainer = document.getElementById('revenueAnalytics');
+                        const orderContainer = document.getElementById('orderStatistics');
+                        const paymentContainer = document.getElementById('paymentInsights');
+                        
+                        if (revenueContainer) revenueContainer.innerHTML = '<p class="text-gray-400 text-center py-4">No revenue data available</p>';
+                        if (orderContainer) orderContainer.innerHTML = '<p class="text-gray-400 text-center py-4">No order data available</p>';
+                        if (paymentContainer) paymentContainer.innerHTML = '<p class="text-gray-400 text-center py-4">No payment data available</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading chart data:', error);
+                    console.log('Creating demo charts due to API error...');
+                    // Always create demo charts even if API fails
+                    createRevenueChart(null);
+                    createPaymentChart(null);
+                });
+        }
+        
+        function createRevenueChart(data) {
+            console.log('Creating revenue chart with data:', data);
+            
+            // Check if Chart.js is available
+            if (typeof Chart === 'undefined') {
+                console.error('Chart.js is not loaded!');
+                return;
+            }
+            
+            const canvas = document.getElementById('revenueChart');
+            if (!canvas) {
+                console.error('Revenue chart canvas not found!');
+                return;
+            }
+            
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+                console.error('Could not get 2D context for revenue chart!');
+                return;
+            }
+            
+            // Destroy existing chart if it exists
+            if (window.revenueChart && typeof window.revenueChart.destroy === 'function') {
+                window.revenueChart.destroy();
+            }
+            
+            // Use demo data if no data provided
+            const chartData = data || { 
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'], 
+                data: [600, 800, 1000, 1200, 1400, 1600, 1800, 1800], 
+                type: 'bar' 
+            };
+            console.log('Chart data to be used:', chartData);
+            
+            try {
+                window.revenueChart = new Chart(ctx, {
+                    type: chartData.type || 'bar',
+                    data: {
+                        labels: chartData.labels || [],
+                                            datasets: [{
+                        label: 'Monthly Revenue (₹)',
+                        data: chartData.data || [],
+                        backgroundColor: 'rgba(20, 184, 166, 0.8)', // Teal color like the image
+                        borderColor: 'rgba(20, 184, 166, 1)',
+                        borderWidth: 0,
+                        borderRadius: 4,
+                        borderSkipped: false
+                    }]
+                    },
+                                    options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff',
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Revenue: ₹' + context.parsed.y.toLocaleString();
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(156, 163, 175, 0.1)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: '#9CA3AF',
+                                font: {
+                                    size: 12
+                                },
+                                callback: function(value) {
+                                    return '₹' + value.toLocaleString();
+                                }
+                            },
+                            border: {
+                                display: false
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#9CA3AF',
+                                font: {
+                                    size: 12
+                                }
+                            },
+                            border: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+                });
+                console.log('Revenue chart created successfully');
+            } catch (error) {
+                console.error('Error creating revenue chart:', error);
+            }
+        }
+        
+        function createPaymentChart(data) {
+            console.log('Creating payment chart with data:', data);
+            
+            // Check if Chart.js is available
+            if (typeof Chart === 'undefined') {
+                console.error('Chart.js is not loaded!');
+                return;
+            }
+            
+            const canvas = document.getElementById('paymentChart');
+            if (!canvas) {
+                console.error('Payment chart canvas not found!');
+                return;
+            }
+            
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+                console.error('Could not get 2D context for payment chart!');
+                return;
+            }
+            
+            // Destroy existing chart if it exists
+            if (window.paymentChart && typeof window.paymentChart.destroy === 'function') {
+                window.paymentChart.destroy();
+            }
+            
+            // Use demo data if no data provided
+            const chartData = data || { 
+                labels: ['Successful', 'Triggered', 'Failed'], 
+                counts: [156, 34, 12], 
+                colors: ['#10B981', '#3B82F6', '#EF4444'] 
+            };
+            console.log('Payment chart data to be used:', chartData);
+            
+            try {
+                console.log('Creating new payment chart instance...');
+                window.paymentChart = new Chart(ctx, {
+                    type: 'pie',
+                    data: {
+                        labels: chartData.labels || [],
+                        datasets: [{
+                            data: chartData.counts || [],
+                            backgroundColor: [
+                                '#10B981', // Green for Successful
+                                '#3B82F6', // Blue for Triggered  
+                                '#EF4444'  // Red for Failed
+                            ],
+                            borderColor: '#1F2937',
+                            borderWidth: 2,
+                            hoverOffset: 8
+                        }]
+                    },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#9CA3AF',
+                                usePointStyle: true,
+                                padding: 20,
+                                font: {
+                                    size: 12,
+                                    weight: '500'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff',
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return `${label}: ${value} payments (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            console.log('Payment chart created successfully');
+        } catch (error) {
+            console.error('Error creating payment chart:', error);
+        }
+        }
+        
+        // Force create demo charts (for testing)
+        function createDemoCharts() {
+            console.log('Creating demo charts...');
+            
+            // Check if Chart.js is loaded
+            if (typeof Chart === 'undefined') {
+                console.error('Chart.js is not loaded!');
+                alert('Chart.js library is not loaded. Please refresh the page.');
+                return;
+            }
+            
+            console.log('Chart.js is available:', typeof Chart);
+            
+            // Create a simple test chart first
+            createTestChart();
+            
+            // Then create the main charts
+            createRevenueChart(null);
+            
+            // Force create payment chart with delay to ensure canvas is ready
+            setTimeout(() => {
+                console.log('Creating payment chart with delay...');
+                createPaymentChart(null);
+            }, 500);
+        }
+        
+        // Force create only payment chart
+        function createPaymentChartOnly() {
+            console.log('Creating payment chart only...');
+            
+            // Reset the chart variable to prevent destroy errors
+            if (window.paymentChart && typeof window.paymentChart.destroy !== 'function') {
+                window.paymentChart = null;
+            }
+            
+            createPaymentChart(null);
+        }
+        
+        // Create a simple test chart to verify Chart.js is working
+        function createTestChart() {
+            console.log('Creating test chart...');
+            const testCanvas = document.getElementById('revenueChart');
+            if (!testCanvas) {
+                console.error('Test canvas not found');
+                return;
+            }
+            
+            try {
+                const testChart = new Chart(testCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+                        datasets: [{
+                            label: 'Monthly Revenue',
+                            data: [600, 800, 1000, 1200, 1400, 1600, 1800, 1800],
+                            backgroundColor: 'rgba(20, 184, 166, 0.8)',
+                            borderColor: 'rgba(20, 184, 166, 1)',
+                            borderWidth: 0,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(156, 163, 175, 0.1)',
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    color: '#9CA3AF',
+                                    font: { size: 12 }
+                                },
+                                border: { display: false }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: {
+                                    color: '#9CA3AF',
+                                    font: { size: 12 }
+                                },
+                                border: { display: false }
+                            }
+                        }
+                    }
+                });
+                console.log('✅ Test chart created successfully');
+            } catch (error) {
+                console.error('❌ Error creating test chart:', error);
+            }
+        }
+        
+        // Contact Messages Functions
+        let currentMessageId = null;
+        
+        function loadMessages() {
+            fetch('/admin/api/contact-messages')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        displayMessages(data.messages);
+                        updateMessageStats(data.messages);
+                    } else {
+                        displayMessages([]);
+                        updateMessageStats([]);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading messages:', error);
+                    displayMessages([]);
+                    updateMessageStats([]);
+                });
+        }
+        
+        function displayMessages(messages) {
+            const container = document.getElementById('messagesList');
+            if (messages.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-8">No messages found</p>';
+                return;
+            }
+            container.innerHTML = messages.map(message => `
+                <div class="message-card card p-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <h4 class="font-medium text-white">${message.first_name} ${message.last_name}</h4>
+                                    <span class="status-badge status-${message.status || 'new'}">${message.status || 'New'}</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-2">${message.email}</p>
+                            <p class="text-gray-300">${message.message}</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <p class="text-xs text-gray-400">${message.created_at}</p>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="viewMessageDetails('${message.id}')" class="px-3 py-1 bg-gray-600 text-white text-sm rounded hover:bg-gray-700">
+                                        <i class="fas fa-eye mr-1"></i>View
+                                    </button>
+                                    ${message.status === 'new' ? `
+                                        <button onclick="openReplyModal('${message.id}', '${message.first_name} ${message.last_name}', '${message.message}')" class="px-3 py-1 professional-btn">
+                                            <i class="fas fa-reply mr-1"></i>Reply
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function updateMessageStats(messages) {
+            const total = messages.length;
+            const newCount = messages.filter(m => m.status === 'new').length;
+            const repliedCount = messages.filter(m => m.status === 'replied').length;
+            const resolvedCount = messages.filter(m => m.status === 'resolved').length;
+            
+            document.getElementById('totalMessages').textContent = total;
+            document.getElementById('newMessages').textContent = newCount;
+            document.getElementById('repliedMessages').textContent = repliedCount;
+            document.getElementById('resolvedMessages').textContent = resolvedCount;
+        }
+        
+        function openReplyModal(messageId, senderName, originalMessage) {
+            currentMessageId = messageId;
+            document.getElementById('originalMessage').innerHTML = `
+                <p class="font-medium text-white">From: ${senderName}</p>
+                <p class="text-gray-300 mt-2">${originalMessage}</p>
+            `;
+            document.getElementById('replyModal').classList.remove('hidden');
+        }
+        
+        function closeReplyModal() {
+            document.getElementById('replyModal').classList.add('hidden');
+            document.getElementById('replyText').value = '';
+            currentMessageId = null;
+        }
+        
+        async function sendReply() {
+            const replyText = document.getElementById('replyText').value.trim();
+            if (!replyText) {
+                alert('Please enter a reply message');
+                return;
+            }
+            
+            if (!currentMessageId) {
+                alert('No message selected for reply');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/admin/api/reply-message', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message_id: currentMessageId,
+                        reply_text: replyText
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('Reply sent successfully!');
+                    closeReplyModal();
+                    loadMessages(); // Refresh the messages list
+                } else {
+                    alert('Failed to send reply: ' + (result.error || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error sending reply:', error);
+                alert('Error sending reply. Please try again.');
+            }
+        }
+        
+        function viewMessageDetails(messageId) {
+            fetch(`/admin/api/message-details?message_id=${messageId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const message = data.message;
+                        const replies = data.replies || [];
+                        
+                        document.getElementById('messageDetailsContent').innerHTML = `
+                            <div class="space-y-4">
+                                <div class="p-4 bg-gray-700 rounded-lg">
+                                    <h4 class="font-bold text-white mb-2">Original Message</h4>
+                                    <p class="text-sm text-gray-400 mb-1">From: ${message.first_name} ${message.last_name}</p>
+                                    <p class="text-sm text-gray-400 mb-1">Email: ${message.email}</p>
+                                    <p class="text-sm text-gray-400 mb-2">Date: ${message.created_at}</p>
+                                    <p class="text-gray-300">${message.message}</p>
+                                </div>
+                                
+                                ${replies.length > 0 ? `
+                                    <div class="space-y-2">
+                                        <h4 class="font-bold text-white">Replies</h4>
+                                        ${replies.map(reply => `
+                                            <div class="p-3 bg-gray-700 rounded-lg">
+                                                <p class="text-sm text-gray-400 mb-1">By: ${reply.admin_name} (${reply.admin_type})</p>
+                                                <p class="text-sm text-gray-400 mb-2">Date: ${reply.created_at}</p>
+                                                <p class="text-gray-300">${reply.reply_text}</p>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                ` : '<p class="text-gray-400">No replies yet</p>'}
+                            </div>
+                        `;
+                        
+                        document.getElementById('messageDetailsModal').classList.remove('hidden');
+                    } else {
+                        alert('Failed to load message details: ' + (data.error || 'Unknown error'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading message details:', error);
+                    alert('Error loading message details. Please try again.');
+                });
+        }
+        
+        function closeMessageDetailsModal() {
+            document.getElementById('messageDetailsModal').classList.add('hidden');
+        }
+        
+        function loadPaymentRecords() {
+            fetch('/admin/api/payment-records')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(paymentRecords => {
+                    console.log('Payment records loaded:', paymentRecords);
+                    const tbody = document.getElementById('paymentRecordsTableBody');
+                    if (paymentRecords.length === 0) {
+                        tbody.innerHTML = `
+                            <tr class="border-b border-gray-800">
+                                <td colspan="8" class="py-8 text-center text-gray-400">
+                                    No payment records found
+                                </td>
+                            </tr>
+                        `;
+                        return;
+                    }
+                    tbody.innerHTML = paymentRecords.map(payment => {
+                        const statusClass = payment.status === 'paid' || payment.status === 'completed' ? 'bg-green-600' : 
+                                          payment.status === 'created' ? 'bg-yellow-600' : 'bg-red-600';
+                        
+                        return `
+                            <tr class="border-b border-gray-800">
+                                <td class="py-4">${payment.payment_id}</td>
+                                <td class="py-4">${payment.order_id || 'N/A'}</td>
+                                <td class="py-4">${payment.project_id || 'N/A'}</td>
+                                <td class="py-4">₹${parseFloat(payment.amount || 0).toLocaleString()}</td>
+                                <td class="py-4">
+                                    <span class="${statusClass} px-2 py-1 rounded text-xs">${payment.status}</span>
+                                </td>
+                                <td class="py-4">${payment.razorpay_payment_id || 'N/A'}</td>
+                                <td class="py-4">${new Date(payment.created_at).toLocaleDateString()}</td>
+                                <td class="py-4">
+                                    <button onclick="viewPaymentDetails('${payment.payment_id}')" class="professional-btn text-sm bg-gray-700 border-blue-400">
+                                        View Details
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                })
+                .catch(error => {
+                    console.error('Error loading payment records:', error);
+                    const tbody = document.getElementById('paymentRecordsTableBody');
+                    tbody.innerHTML = `
+                        <tr class="border-b border-gray-800">
+                            <td colspan="8" class="py-8 text-center text-red-400">
+                                Error loading payment records: ${error.message}
+                            </td>
+                        </tr>
+                    `;
+                });
+        }
+        
+        function viewPaymentDetails(paymentId) {
+            // This function can be expanded to show detailed payment information in a modal
+            alert(`Payment Details for: ${paymentId}\n\nThis feature can be expanded to show detailed payment information including Razorpay transaction details.`);
+        }
+        
+        // Quote modal functions
+        function openQuoteModal(projectId) {
+            document.getElementById('quoteProjectId').value = projectId;
+            document.getElementById('quoteModal').classList.remove('hidden');
+            
+            // Reset form and calculations
+            document.getElementById('quoteForm').reset();
+            calculateTotal();
+        }
+        
+        function closeQuoteModal() {
+            document.getElementById('quoteModal').classList.add('hidden');
+            document.getElementById('quoteForm').reset();
+            document.getElementById('quoteAlertContainer').innerHTML = '';
+        }
+        
+        function showQuoteAlert(message, type = 'error') {
+            const alertContainer = document.getElementById('quoteAlertContainer');
+            const alertClass = type === 'error' ? 'alert-error' : 'alert-success';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass}">
+                    <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'} mr-2"></i>
+                    ${message}
+                </div>
+            `;
+        }
+        
+        // Calculate total function
+        function calculateTotal() {
+            const printingCost = parseFloat(document.getElementById('printingCost').value) || 0;
+            const postProcessing = parseFloat(document.getElementById('postProcessing').value) || 0;
+            const consultation = parseFloat(document.getElementById('consultation').value) || 0;
+            
+            const grandTotal = printingCost + postProcessing + consultation;
+            
+            // Update displays
+            document.getElementById('printingCostDisplay').textContent = `₹${printingCost.toFixed(2)}`;
+            document.getElementById('postProcessingDisplay').textContent = `₹${postProcessing.toFixed(2)}`;
+            document.getElementById('consultationDisplay').textContent = `₹${consultation.toFixed(2)}`;
+            document.getElementById('grandTotalDisplay').textContent = `₹${grandTotal.toFixed(2)}`;
+            
+            // Update total price field
+            document.getElementById('totalPrice').value = grandTotal.toFixed(2);
+        }
+        
+        // Quote form submission
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalHTML = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Create breakdown object with new fields
+            data.breakdown = JSON.stringify({
+                printing_cost: parseFloat(data.printing_cost),
+                post_processing: parseFloat(data.post_processing),
+                consultation: parseFloat(data.consultation),
+                printing_time: parseFloat(data.printing_time)
+            });
+            
+            fetch('/admin/api/create-quote', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    showQuoteAlert('Quote sent successfully!', 'success');
+                    setTimeout(() => {
+                        closeQuoteModal();
+                        loadDashboardData();
+                        if (document.getElementById('quotes').classList.contains('hidden') === false) {
+                            if (document.getElementById('pending-quotes').classList.contains('hidden')) {
+                                loadQuotedProjects();
+                            } else {
+                                loadPendingQuotes();
+                            }
+                        }
+                    }, 2000);
+                } else {
+                    showQuoteAlert(result.error || 'Failed to send quote. Please try again.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showQuoteAlert('An error occurred. Please try again.');
+            })
+            .finally(() => {
+                submitBtn.innerHTML = originalHTML;
+                submitBtn.disabled = false;
+            });
+        });
+        
+        function updateOrderStatus(orderId, status) {
+            fetch('/admin/api/update-order-status', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    order_id: orderId,
+                    status: status
+                })
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    console.log('Order status updated successfully');
+                } else {
+                    console.error('Failed to update order status:', result.error);
+                    alert('Failed to update order status');
+                }
+            })
+            .catch(error => {
+                console.error('Error updating order status:', error);
+                alert('Error updating order status');
+            });
+        }
+        
+        function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
+                fetch('/admin/api/delete-user', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ user_id: userId })
+                })
+                .then(response => response.json())
+                .then(result => {
+                    if (result.success) {
+                        loadUsers();
+                        loadStats();
+                    } else {
+                        alert('Failed to delete user: ' + result.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error deleting user:', error);
+                    alert('Error deleting user');
+                });
+            }
+        }
+
+        function openViewQuoteModal(projectId) {
+            const modal = document.getElementById('viewQuoteModal');
+            const content = document.getElementById('viewQuoteContent');
+            content.innerHTML = '<div class="text-center py-8"><i class="fas fa-spinner fa-spin text-2xl"></i> Loading...</div>';
+            modal.classList.remove('hidden');
+            
+            fetch(`/admin/api/quote-details?project_id=${projectId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.success) {
+                        content.innerHTML = `<div class='alert alert-error'>${data.error || 'Failed to load quote details.'}</div>`;
+                        return;
+                    }
+                    
+                    const project = data.project;
+                    const quote = data.quote;
+                    const files = data.files;
+                    const payment = data.payment;
+                    
+                    let filesHtml = '';
+                    if (files && files.length > 0) {
+                        filesHtml = `<ul class='list-disc pl-6 space-y-1'>` +
+                            files.map(f => `<li>${f.file_name} (${f.file_size} MB - ${f.file_type})</li>`).join('') +
+                            `</ul>`;
+                    } else {
+                        filesHtml = '<p class="text-gray-400">No files uploaded.</p>';
+                    }
+                    
+                    let breakdownHtml = '';
+                    if (quote.breakdown) {
+                        try {
+                            const breakdown = JSON.parse(quote.breakdown);
+                            
+                            // Check if it's the new format with printing_cost, post_processing, consultation
+                            if (breakdown.printing_cost !== undefined || breakdown.post_processing !== undefined || breakdown.consultation !== undefined) {
+                                const printingCost = breakdown.printing_cost || 0;
+                                const postProcessing = breakdown.post_processing || 0;
+                                const consultation = breakdown.consultation || 0;
+                                const printingTime = breakdown.printing_time || 0;
+                                const grandTotal = printingCost + postProcessing + consultation;
+                                
+                                breakdownHtml = `
+                                    <div class="bg-gray-800 p-4 rounded-lg">
+                                        <div class="flex justify-between items-center mb-2">
+                                            <span class="text-sm font-medium">Printing Cost:</span>
+                                            <span>₹${printingCost.toFixed(2)}</span>
+                                        </div>
+                                        <div class="flex justify-between items-center mb-2">
+                                            <span class="text-sm font-medium">Post Processing:</span>
+                                            <span>₹${postProcessing.toFixed(2)}</span>
+                                        </div>
+                                        <div class="flex justify-between items-center mb-2">
+                                            <span class="text-sm font-medium">Consultation:</span>
+                                            <span>₹${consultation.toFixed(2)}</span>
+                                        </div>
+                                        <div class="flex justify-between items-center mb-2">
+                                            <span class="text-sm font-medium">Printing Time:</span>
+                                            <span>${printingTime} hours</span>
+                                        </div>
+                                        <div class="border-t border-gray-600 pt-2">
+                                            <div class="flex justify-between items-center">
+                                                <span class="font-semibold">Grand Total:</span>
+                                                <span class="font-bold text-lg text-green-400">₹${grandTotal.toFixed(2)}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            } else {
+                                // Fallback for old format
+                                breakdownHtml = `<ul class='list-disc pl-6 space-y-1'>` +
+                                    Object.entries(breakdown).map(([key, value]) => 
+                                        `<li><span class="font-medium">${key}:</span> ₹${value}</li>`
+                                    ).join('') +
+                                    `</ul>`;
+                            }
+                        } catch (e) {
+                            breakdownHtml = `<p class="text-gray-400">${quote.breakdown}</p>`;
+                        }
+                    } else {
+                        breakdownHtml = '<p class="text-gray-400">No breakdown available.</p>';
+                    }
+                    
+                    let paymentHtml = '';
+                    if (payment && payment.payment_id) {
+                        const statusClass = payment.payment_status === 'paid' ? 'bg-green-600' : 
+                                          payment.payment_status === 'completed' ? 'bg-green-600' : 
+                                          payment.payment_status === 'created' ? 'bg-yellow-600' : 'bg-red-600';
+                        
+                        paymentHtml = `
+                            <div class="border-b border-gray-700 pb-4">
+                                <h4 class="text-lg font-bold mb-3">Payment Information</h4>
+                                <div class="space-y-4">
+                                    <!-- Payment Basic Details -->
+                                    <div class="grid grid-cols-2 gap-4 text-sm">
+                                        <div>
+                                            <p><span class="font-semibold">Payment ID:</span> ${payment.payment_id}</p>
+                                            <p><span class="font-semibold">Order ID:</span> ${payment.order_id || 'N/A'}</p>
+                                            <p><span class="font-semibold">Amount Paid:</span> ₹${payment.paid_amount.toLocaleString()}</p>
+                                            <p><span class="font-semibold">Payment Status:</span> 
+                                                <span class="${statusClass} px-2 py-1 rounded text-xs">${payment.payment_status}</span>
+                                            </p>
+                                        </div>
+                                        <div>
+                                            <p><span class="font-semibold">Payment Date:</span> ${payment.payment_date || 'N/A'}</p>
+                                            <p><span class="font-semibold">Last Updated:</span> ${payment.payment_updated_at || 'N/A'}</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Razorpay Details -->
+                                    ${(payment.razorpay_payment_id || payment.razorpay_order_id || payment.razorpay_signature) ? `
+                                    <div class="border-t border-gray-600 pt-3">
+                                        <h5 class="font-semibold mb-2 text-blue-400">Razorpay Transaction Details</h5>
+                                        <div class="grid grid-cols-1 gap-2 text-sm">
+                                            ${payment.razorpay_payment_id ? `<p><span class="font-semibold">Razorpay Payment ID:</span> <span class="text-blue-300">${payment.razorpay_payment_id}</span></p>` : ''}
+                                            ${payment.razorpay_order_id ? `<p><span class="font-semibold">Razorpay Order ID:</span> <span class="text-blue-300">${payment.razorpay_order_id}</span></p>` : ''}
+                                            ${payment.razorpay_signature ? `<p><span class="font-semibold">Razorpay Signature:</span> <span class="text-xs text-gray-400 break-all">${payment.razorpay_signature}</span></p>` : ''}
+                                        </div>
+                                    </div>
+                                    ` : ''}
+                                    
+                                    <!-- Payment Status Information -->
+                                    <div class="border-t border-gray-600 pt-3">
+                                        <h5 class="font-semibold mb-2 text-gray-300">Payment Status Information</h5>
+                                        <div class="text-sm text-gray-400">
+                                            ${payment.payment_status === 'paid' || payment.payment_status === 'completed' ? 
+                                                '<p>✅ Payment has been successfully processed and verified.</p>' :
+                                                payment.payment_status === 'created' ? 
+                                                '<p>⏳ Payment order has been created and is pending completion.</p>' :
+                                                '<p>❌ Payment status is unknown or failed.</p>'
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    content.innerHTML = `
+                        <div class="space-y-4">
+                            <div class="border-b border-gray-700 pb-4">
+                                <h4 class="text-lg font-bold mb-3">Project Information</h4>
+                                <div class="grid grid-cols-2 gap-2 text-sm">
+                                    <p><span class="font-semibold">Project ID:</span> ${project.project_id}</p>
+                                    <p><span class="font-semibold">Project Name:</span> ${project.project_name}</p>
+                                    <p><span class="font-semibold">Client:</span> ${project.user_name}</p>
+                                    <p><span class="font-semibold">Email:</span> ${project.user_email}</p>
+                                    <p><span class="font-semibold">Purpose:</span> ${project.purpose}</p>
+                                    <p><span class="font-semibold">File Count:</span> ${project.file_count}</p>
+                                    <p><span class="font-semibold">Status:</span> 
+                                        <span class="bg-${project.status === 'paid' ? 'green' : 'blue'}-600 px-2 py-1 rounded text-xs">${project.status}</span>
+                                    </p>
+                                    <p><span class="font-semibold">Submitted:</span> ${project.created_at}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="border-b border-gray-700 pb-4">
+                                <h4 class="text-lg font-bold mb-3">Quote Information</h4>
+                                <div class="grid grid-cols-2 gap-2 text-sm">
+                                    <p><span class="font-semibold">Quote ID:</span> ${quote.quote_id || 'N/A'}</p>
+                                    <p><span class="font-semibold">Total Price:</span> ₹${quote.total_price.toLocaleString()}</p>
+                                    <p><span class="font-semibold">Quoted Date:</span> ${quote.quoted_at}</p>
+                                    <p><span class="font-semibold">Valid Until:</span> ${quote.valid_until}</p>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <h5 class="font-semibold mb-2">Price Breakdown:</h5>
+                                    ${breakdownHtml}
+                                </div>
+                                
+                                ${quote.notes ? `
+                                <div class="mt-3">
+                                    <h5 class="font-semibold mb-2">Notes:</h5>
+                                    <p class="text-gray-300">${quote.notes}</p>
+                                </div>
+                                ` : ''}
+                            </div>
+                            
+                            ${paymentHtml}
+                            
+                            <div>
+                                <h4 class="text-lg font-bold mb-3">Project Files</h4>
+                                ${filesHtml}
+                            </div>
+                        </div>
+                    `;
+                })
+                .catch(error => {
+                    content.innerHTML = `<div class='alert alert-error'>Error loading quote details.</div>`;
+                });
+        }
+        
+        function closeViewQuoteModal() {
+            document.getElementById('viewQuoteModal').classList.add('hidden');
+            document.getElementById('viewQuoteContent').innerHTML = '';
+        }
+
+        function openViewFilesModal(projectId) {
+            const modal = document.getElementById('viewFilesModal');
+            const content = document.getElementById('viewFilesContent');
+            content.innerHTML = '<div class="text-center py-8"><i class="fas fa-spinner fa-spin text-2xl"></i> Loading...</div>';
+            modal.classList.remove('hidden');
+
+            fetch(`/admin/api/project-files?project_id=${projectId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.success) {
+                        content.innerHTML = `<div class='alert alert-error'>${data.error || 'Failed to load project files.'}</div>`;
+                        return;
+                    }
+
+                    const project = data.project;
+                    const files = data.files;
+                    
+                    let filesHtml = '';
+                    if (files && files.length > 0) {
+                        filesHtml = `
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-base">
+                                    <thead>
+                                        <tr class="border-b border-gray-700">
+                                            <th class="text-left py-3 px-2 font-semibold">File Name</th>
+                                            <th class="text-left py-3 px-2 font-semibold">Technology</th>
+                                            <th class="text-left py-3 px-2 font-semibold">Material</th>
+                                            <th class="text-left py-3 px-2 font-semibold">Colour</th>
+                                            <th class="text-left py-3 px-2 font-semibold">Infill %</th>
+                                            <th class="text-left py-3 px-2 font-semibold">Quantity</th>
+                                            <th class="text-left py-3 px-2 font-semibold">Quality</th>
+                                            <th class="text-left py-3 px-2 font-semibold">File Description</th>
+                                            <th class="text-left py-3 px-2 font-semibold">Post Processing</th>
+                                            <th class="text-left py-3 px-2 font-semibold">Status</th>
+                                            <th class="text-left py-3 px-2 font-semibold">Download</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${files.map(f => {
+                                            // Parse dimensions and post_processing if present
+                                            let dims = '';
+                                            if (f.dimensions) {
+                                                try {
+                                                    const d = typeof f.dimensions === 'string' ? JSON.parse(f.dimensions) : f.dimensions;
+                                                    dims = `<br><span class='text-xs text-gray-400'>${d.x}×${d.y}×${d.z}mm</span>`;
+                                                } catch {}
+                                            }
+                                            let vol = '';
+                                            if (f.volume) {
+                                                vol = `<br><span class='text-xs text-gray-400'>${parseFloat(f.volume).toFixed(6)} mm³</span>`;
+                                            }
+                                            let postProc = '';
+                                            if (f.post_processing) {
+                                                try {
+                                                    const pp = typeof f.post_processing === 'string' ? JSON.parse(f.post_processing) : f.post_processing;
+                                                    postProc = Array.isArray(pp) ? pp.join(', ') : pp;
+                                                } catch { postProc = f.post_processing; }
+                                            }
+                                            return `
+                                            <tr class="border-b border-gray-800 hover:bg-gray-800">
+                                                <td class="py-3 px-2">
+                                                    <div class="font-medium">${f.file_name}</div>
+                                                    ${dims}
+                                                    ${vol}
+                                                </td>
+                                                <td class="py-3 px-2">${f.print_type || '-'}</td>
+                                                <td class="py-3 px-2">${f.material || '-'}</td>
+                                                <td class="py-3 px-2">${f.color || '-'}</td>
+                                                <td class="py-3 px-2">${f.infill_percentage || '-'}</td>
+                                                <td class="py-3 px-2">${f.scale || 1}</td>
+                                                <td class="py-3 px-2">${f.quality || '-'}</td>
+                                                <td class="py-3 px-2">${f.description || '-'}</td>
+                                                <td class="py-3 px-2">${postProc || '-'}</td>
+                                                <td class="py-3 px-2">
+                                                    ${f.is_configured ? '<span class="bg-green-600 px-2 py-1 rounded text-xs">Configured</span>' : '<span class="bg-gray-600 px-2 py-1 rounded text-xs">Not Configured</span>'}
+                                                </td>
+                                                <td class="py-3 px-2">
+                                                    ${f.download_link ? `<a href="${f.download_link}" class="text-blue-400 hover:underline" download>Download</a>` : '-'}
+                                                </td>
+                                            </tr>
+                                            `;
+                                        }).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                    } else {
+                        filesHtml = '<p class="text-gray-400">No files uploaded for this project.</p>';
+                    }
+                    
+                    content.innerHTML = `
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-start border-b border-gray-700 pb-4">
+                                <div>
+                                    <h4 class="text-lg font-bold mb-4">Project Information</h4>
+                                    <div class="grid grid-cols-2 gap-3 text-base">
+                                        <p><span class="font-semibold">Project ID:</span> ${project.project_id}</p>
+                                        <p><span class="font-semibold">Project Name:</span> ${project.project_name}</p>
+                                        <p><span class="font-semibold">Client:</span> ${project.user_name}</p>
+                                        <p><span class="font-semibold">Email:</span> ${project.user_email}</p>
+                                        <p><span class="font-semibold">Purpose:</span> ${project.purpose}</p>
+                                        <p><span class="font-semibold">File Count:</span> ${project.file_count}</p>
+                                        <p><span class="font-semibold">Status:</span> 
+                                            <span class="bg-yellow-600 px-2 py-1 rounded text-xs">${project.status}</span>
+                                        </p>
+                                        <p><span class="font-semibold">Submitted:</span> ${project.created_at}</p>
+                                    </div>
+                                </div>
+                                <button onclick="downloadAllFiles('${projectId}')" class="professional-btn bg-green-600 border-green-500 hover:bg-green-700">
+                                    Download as Zip
+                                </button>
+                            </div>
+                            
+                            <div class="border-b border-gray-700 pb-4">
+                                <h4 class="text-lg font-bold mb-4">Project Files (${files.length})</h4>
+                                ${filesHtml}
+                            </div>
+                            
+                            <div class="flex justify-end space-x-3">
+                                <button onclick="closeViewFilesModal(); openQuoteModal('${projectId}')" class="professional-btn">
+                                    <i class="fas fa-calculator"></i> Set Quote
+                                </button>
+                                <button onclick="closeViewFilesModal()" class="professional-btn bg-gray-700 border-gray-600">
+                                    <i class="fas fa-times"></i> Close
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                })
+                .catch(error => {
+                    content.innerHTML = `<div class='alert alert-error'>Error loading project files.</div>`;
+                });
+        }
+
+        function closeViewFilesModal() {
+            document.getElementById('viewFilesModal').classList.add('hidden');
+            document.getElementById('viewFilesContent').innerHTML = '';
+        }
+        
+        function downloadAllFiles(projectId) {
+            console.log('Downloading all files for project:', projectId);
+            
+            // Show loading state
+            const downloadBtn = event.target;
+            const originalText = downloadBtn.innerHTML;
+            downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating ZIP...';
+            downloadBtn.disabled = true;
+            
+            // Create download link
+            const downloadUrl = `/admin/api/download-project-files/${projectId}`;
+            
+            // Create temporary link and trigger download
+            const link = document.createElement('a');
+            link.href = downloadUrl;
+            link.download = `project_${projectId}_files.zip`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Reset button after a short delay
+            setTimeout(() => {
+                downloadBtn.innerHTML = originalText;
+                downloadBtn.disabled = false;
+            }, 2000);
+        }
+
+        function startPrinting(projectId) {
+            if (confirm('Are you sure you want to start printing for this project?')) {
+                fetch('/admin/api/start-printing', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ project_id: projectId })
+                })
+                .then(response => response.json())
+                .then(result => {
+                    if (result.success) {
+                        alert('Printing started successfully!');
+                        loadPaidProjects(); // Refresh the paid projects table
+                        loadOrders(); // Refresh orders section
+                    } else {
+                        alert('Failed to start printing: ' + (result.error || 'Unknown error'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error starting printing:', error);
+                    alert('Error starting printing');
+                });
+            }
+        }
+        
+        function testConnection() {
+            fetch('/admin/api/test-connection')
+                .then(response => {
+                    console.log('Connection test response status:', response.status);
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Connection test result:', data);
+                    if (data.success) {
+                        console.log('✅ Database connection is working');
+                    } else {
+                        console.log('❌ Database connection failed:', data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Connection test error:', error);
+                });
+        }
+        
+        function checkConnectionStatus() {
+            fetch('/admin/api/connection-status')
+                .then(response => {
+                    console.log('Connection status response:', response.status);
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Connection status:', data);
+                    if (data.status === 'success') {
+                        console.log('✅ Database connection is healthy');
+                    } else {
+                        console.log('❌ Database connection issue:', data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Connection status check error:', error);
+                });
+        }
+        
+        // Admin Controls Functions
+        function loadAdminControls() {
+            // Check admin type and show appropriate controls
+            fetch('/admin/check-auth')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.admin) {
+                        const adminType = data.admin.admin_type;
+                        const grantAccessSection = document.querySelector('.card:nth-child(2)');
+                        
+                        // Show/hide grant access section based on admin type
+                        if (adminType === 'superadmin') {
+                            grantAccessSection.style.display = 'block';
+                        } else {
+                            grantAccessSection.style.display = 'none';
+                        }
+                    }
+                })
+                .catch(error => console.error('Error checking admin auth:', error));
+            
+            // Load current admins
+            loadCurrentAdmins();
+        }
+        
+        function loadCurrentAdmins() {
+            fetch('/admin/api/all-admins')
+                .then(response => response.json())
+                .then(admins => {
+                    const tbody = document.getElementById('adminsTableBody');
+                    const revokeSelect = document.getElementById('revokeAdminSelect');
+                    
+                    // Clear existing options except the first one
+                    revokeSelect.innerHTML = '<option value="">Select Admin to Revoke</option>';
+                    
+                    tbody.innerHTML = admins.map(admin => {
+                        // Add to revoke select dropdown (only for superadmin)
+                        if (admin.admin_type !== 'superadmin') {
+                            revokeSelect.innerHTML += `<option value="${admin.admin_id}">${admin.name} (${admin.admin_type})</option>`;
+                        }
+                        
+                        return `
+                            <tr class="border-b border-gray-800">
+                                <td class="py-4">${admin.name}</td>
+                                <td class="py-4">
+                                    <span class="bg-${admin.admin_type === 'superadmin' ? 'purple' : admin.admin_type === 'techadmin' ? 'blue' : 'green'}-600 px-2 py-1 rounded text-xs">${admin.admin_type}</span>
+                                </td>
+                                <td class="py-4">
+                                    <span class="bg-${admin.is_active ? 'green' : 'red'}-600 px-2 py-1 rounded text-xs">${admin.is_active ? 'Active' : 'Inactive'}</span>
+                                </td>
+                                <td class="py-4">
+                                    ${admin.admin_type !== 'superadmin' ? `
+                                        <button onclick="revokeAdminAccessById(${admin.admin_id})" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-xs">
+                                            <i class="fas fa-user-times"></i> Revoke
+                                        </button>
+                                    ` : '<span class="text-gray-500 text-xs">Protected</span>'}
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                })
+                .catch(error => {
+                    console.error('Error loading admins:', error);
+                    showAlert('adminControlsAlertContainer', 'Error loading admin list', 'error');
+                });
+        }
+        
+        function grantAdminAccess() {
+            // Check if current admin is superadmin
+            fetch('/admin/check-auth')
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.success || !data.admin || data.admin.admin_type !== 'superadmin') {
+                        showAlert('adminControlsAlertContainer', 'Only superadmin can grant admin access', 'error');
+                        return;
+                    }
+                    
+                    const adminType = document.getElementById('grantAdminType').value;
+                    
+                    if (!adminType) {
+                        showAlert('adminControlsAlertContainer', 'Please select an admin type', 'error');
+                        return;
+                    }
+                    
+                    // Check if admin type is already taken
+                    fetch('/admin/api/available-types')
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success && data.available_types && data.available_types.includes(adminType)) {
+                                // Redirect to admin signup page with pre-filled admin type
+                                window.location.href = `/admin/signup?type=${adminType}`;
+                            } else {
+                                showAlert('adminControlsAlertContainer', `${adminType} admin already exists`, 'error');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error checking available admin types:', error);
+                            showAlert('adminControlsAlertContainer', 'Error checking admin availability', 'error');
+                        });
+                })
+                .catch(error => {
+                    console.error('Error checking admin auth:', error);
+                    showAlert('adminControlsAlertContainer', 'Error checking permissions', 'error');
+                });
+        }
+        
+        function revokeAdminAccess() {
+            // Check if current admin is superadmin
+            fetch('/admin/check-auth')
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.success || !data.admin || data.admin.admin_type !== 'superadmin') {
+                        showAlert('adminControlsAlertContainer', 'Only superadmin can revoke admin access', 'error');
+                        return;
+                    }
+                    
+                    const adminId = document.getElementById('revokeAdminSelect').value;
+                    
+                    if (!adminId) {
+                        showAlert('adminControlsAlertContainer', 'Please select an admin to revoke', 'error');
+                        return;
+                    }
+                    
+                    if (confirm('Are you sure you want to revoke access for this admin?')) {
+                        fetch('/admin/api/remove-admin', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({ admin_id: adminId })
+                        })
+                        .then(response => response.json())
+                        .then(result => {
+                            if (result.success) {
+                                showAlert('adminControlsAlertContainer', 'Admin access revoked successfully', 'success');
+                                loadCurrentAdmins(); // Refresh the admin list
+                            } else {
+                                showAlert('adminControlsAlertContainer', result.error || 'Failed to revoke admin access', 'error');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error revoking admin access:', error);
+                            showAlert('adminControlsAlertContainer', 'Error revoking admin access', 'error');
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error checking admin auth:', error);
+                    showAlert('adminControlsAlertContainer', 'Error checking permissions', 'error');
+                });
+        }
+        
+        function revokeAdminAccessById(adminId) {
+            // Check if current admin is superadmin
+            fetch('/admin/check-auth')
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.success || !data.admin || data.admin.admin_type !== 'superadmin') {
+                        showAlert('adminControlsAlertContainer', 'Only superadmin can revoke admin access', 'error');
+                        return;
+                    }
+                    
+                    if (confirm('Are you sure you want to revoke access for this admin?')) {
+                        fetch('/admin/api/remove-admin', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({ admin_id: adminId })
+                        })
+                        .then(response => response.json())
+                        .then(result => {
+                            if (result.success) {
+                                showAlert('adminControlsAlertContainer', 'Admin access revoked successfully', 'success');
+                                loadCurrentAdmins(); // Refresh the admin list
+                            } else {
+                                showAlert('adminControlsAlertContainer', result.error || 'Failed to revoke admin access', 'error');
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error revoking admin access:', error);
+                            showAlert('adminControlsAlertContainer', 'Error revoking admin access', 'error');
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error checking admin auth:', error);
+                    showAlert('adminControlsAlertContainer', 'Error checking permissions', 'error');
+                });
+        }
+        
+        function loadProfile() {
+            // Get admin data from the current session
+            fetch('/admin/check-auth')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.admin) {
+                        // Populate profile fields
+                        document.getElementById('profileName').value = data.admin.name || '';
+                        document.getElementById('profileEmail').value = data.admin.email || '';
+                        document.getElementById('profileAdminType').value = data.admin.admin_type || '';
+                        document.getElementById('profileDesignation').value = data.admin.designation || '';
+                        document.getElementById('profileLocation').value = data.admin.location || '';
+                        document.getElementById('profileMobile').value = data.admin.mobile || '';
+                    } else {
+                        showAlert('profileAlertContainer', 'Error loading profile data', 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading profile:', error);
+                    showAlert('profileAlertContainer', 'Error loading profile data', 'error');
+                });
+        }
+        
+        function changePassword() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Validation
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showAlert('profileAlertContainer', 'Please fill in all password fields', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showAlert('profileAlertContainer', 'New passwords do not match', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 8) {
+                showAlert('profileAlertContainer', 'New password must be at least 8 characters long', 'error');
+                return;
+            }
+            
+            // Send password change request
+            fetch('/admin/api/change-password', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    current_password: currentPassword,
+                    new_password: newPassword
+                })
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    showAlert('profileAlertContainer', 'Password changed successfully', 'success');
+                    // Clear password fields
+                    document.getElementById('currentPassword').value = '';
+                    document.getElementById('newPassword').value = '';
+                    document.getElementById('confirmPassword').value = '';
+                } else {
+                    showAlert('profileAlertContainer', result.error || 'Failed to change password', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error changing password:', error);
+                showAlert('profileAlertContainer', 'Error changing password', 'error');
+            });
+        }
+        
+        function showAlert(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-error';
+            container.innerHTML = `<div class="alert ${alertClass}">${message}</div>`;
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Web Framework
+Flask==2.3.3
+Werkzeug==2.3.7
+
+# Database
+mysql-connector-python==8.1.0
+
+# Security & Authentication
+bcrypt==4.0.1
+
+# 3D File Processing
+numpy==1.24.3
+trimesh==3.23.5
+numpy-stl==3.0.1
+
+# Email Support (built-in libraries used: smtplib, email.mime.text, email.mime.multipart)
+# No additional packages needed for email functionality
+
+# Utility Libraries (built-in)
+# datetime, json, logging, random, string, secrets, re, threading - all built-in
+
+# Development & Testing (optional)
+python-dotenv==1.0.0
+
+# Additional useful packages for production
+gunicorn==21.2.0
+python-decouple==3.8
