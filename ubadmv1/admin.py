@@ -242,32 +242,35 @@ class AdminManager:
         connection = self.get_connection()
         if not connection:
             return False, "Database connection failed"
-        
+
         cursor = connection.cursor()
         try:
-            # Check OTP
+            email = email.strip().lower()
+            otp = otp.strip()
+
+            logger.info(f"Verifying admin OTP: {otp} for email: {email}")
+
             cursor.execute('''
                 SELECT otp_id FROM admin_otp_codes 
                 WHERE email = %s AND otp_code = %s AND expires_at > NOW() AND is_used = FALSE
             ''', (email, otp))
-            
+
             otp_record = cursor.fetchone()
             if not otp_record:
+                logger.warning(f"OTP invalid or expired for {email} with OTP {otp}")
                 return False, "Invalid or expired OTP"
-            
-            # Mark OTP as used
+
             cursor.execute('''
                 UPDATE admin_otp_codes SET is_used = TRUE WHERE otp_id = %s
             ''', (otp_record[0],))
-            
-            # Activate admin account
+
             cursor.execute('''
                 UPDATE admins SET is_verified = TRUE WHERE email = %s
             ''', (email,))
-            
+
             connection.commit()
             return True, "Admin account verified successfully"
-            
+
         except Exception as e:
             connection.rollback()
             logger.error(f"Error verifying admin OTP: {e}")
